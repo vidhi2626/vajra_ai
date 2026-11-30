@@ -248,6 +248,10 @@ describe('Phase 3: All Individual Website Pages Verification', () => {
       );
       expect(screen.getByRole('heading', { name: /Privacy Policy & Data Protection/i })).toBeInTheDocument();
       expect(screen.getByText(/We do not sell customer data/i)).toBeInTheDocument();
+      expect(screen.getByText(/Oracle Cloud Infrastructure \(OCI\)/i)).toBeInTheDocument();
+      expect(screen.getByText(/Razorpay/i)).toBeInTheDocument();
+      expect(screen.queryByText(/AWS/i)).not.toBeInTheDocument();
+      expect(screen.queryByText(/Stripe/i)).not.toBeInTheDocument();
     });
 
     it('renders Refund Policy with cancellation terms and eligibility criteria', () => {

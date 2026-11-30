@@ -102,7 +102,7 @@ export const PrivacyPolicy: React.FC = () => {
               <span className="text-brand-emerald">5.</span> Third-Party Services & Google Integration
             </h3>
             <p className="text-brand-grey text-xs sm:text-sm">
-              Our platform connects with third-party service providers, including cloud hosting providers (e.g. AWS / Google Cloud) and payment processors (e.g. Stripe). When you connect your Google Business Profile, VAJRA AI accesses public business identification data to generate direct review URLs in accordance with the Google API Services User Data Policy.
+              Our platform integrates with third-party service providers, including cloud hosting services provided by Oracle Cloud Infrastructure (OCI) and payment processing services provided by Razorpay. When you connect your Google Business Profile, VAJRA AI accesses publicly available business identification data to generate direct review URLs in accordance with the Google API Services User Data Policy.
             </p>
           </section>
 
