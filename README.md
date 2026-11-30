@@ -15,7 +15,7 @@
 
 **VAJRA AI** is a modern, enterprise-grade web application and SaaS platform designed to bridge the gap between satisfied patrons and authentic 5-star Google reviews. By combining high-impact physical QR touchpoints with privacy-first AI review drafting and private dispute recovery, VAJRA AI transforms reputation management into a seamless, automated process.
 
-- **Repository Link:** [https://github.com/vidhi2626/vajra-ai](https://github.com/vidhi2626/vajra-ai)
+- **Repository Link:** [https://github.com/vidhi2626/vajra_ai](https://github.com/vidhi2626/vajra_ai)
 - **Author:** Vidhi Ranpura ([@vidhi2626](https://github.com/vidhi2626))
 
 ---
@@ -57,7 +57,7 @@
 ## 📂 Project Structure
 
 ```
-vajra-ai/
+vajra_ai/
 ├── public/                     # Static public assets, favicon, robots.txt, sitemap.xml
 │   └── assets/images/          # Demo posters and SVGs
 ├── server/                     # Backend contact submission handler & SMTP integration
@@ -106,8 +106,8 @@ Ensure you have the following installed on your machine:
 ### 1. Clone the Repository
 
 ```bash
-git clone https://github.com/vidhi2626/vajra-ai.git
-cd vajra-ai
+git clone https://github.com/vidhi2626/vajra_ai.git
+cd vajra_ai
 ```
 
 ### 2. Install Dependencies
