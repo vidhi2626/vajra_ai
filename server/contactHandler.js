@@ -325,10 +325,16 @@ export async function handleContactRequest(req, res) {
       errorMsg = errorMsg.replaceAll(smtpPass, '********');
     }
     console.error('[Contact Handler Delivery Error]:', errorMsg);
+
+    const isAuthError = errorMsg.includes('535') || errorMsg.includes('BadCredentials') || (Boolean(err) && (err).code === 'EAUTH');
+    const clientError = isAuthError
+      ? 'Email delivery failed: Gmail rejected the SMTP credentials (Invalid Google App Password). Please verify 2-Step Verification is active on vajra.techworks@gmail.com and generate a fresh 16-character App Password at myaccount.google.com/apppasswords.'
+      : "We couldn't send your message right now. Please try again shortly.";
+
     sendJson(res, 500, {
       success: false,
       code: 'EMAIL_DELIVERY_FAILED',
-      error: "We couldn't send your message right now. Please try again shortly.",
+      error: clientError,
     });
   }
 }
