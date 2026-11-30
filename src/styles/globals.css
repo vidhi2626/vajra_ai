@@ -1,0 +1,116 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    -webkit-text-size-adjust: 100%;
+    overflow-x: hidden;
+  }
+
+  body {
+    background-color: #FFFFFF;
+    color: #202124;
+    min-height: 100vh;
+    overflow-x: hidden;
+    position: relative;
+    width: 100%;
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  /* Refined typography defaults with word wrapping protection */
+  h1, h2, h3, h4, h5, h6 {
+    color: #202124;
+    letter-spacing: -0.02em;
+    overflow-wrap: break-word;
+    word-break: break-word;
+  }
+
+  p {
+    color: #6B7280;
+    overflow-wrap: break-word;
+  }
+}
+
+/* Reduced motion preference */
+@media (prefers-reduced-motion: reduce) {
+  *, ::before, ::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Premium Interactive Components */
+@layer components {
+  /* Tactile Embossed Pricing Card Hover Effect */
+  .pricing-card-interactive {
+    transition: transform 350ms cubic-bezier(0.16, 1, 0.3, 1),
+                box-shadow 350ms cubic-bezier(0.16, 1, 0.3, 1),
+                border-color 350ms cubic-bezier(0.16, 1, 0.3, 1),
+                ring-color 350ms cubic-bezier(0.16, 1, 0.3, 1);
+    will-change: transform, box-shadow;
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .pricing-card-interactive:hover {
+      transform: translateY(-9px) scale(1.012);
+    }
+  }
+
+  .pricing-card-interactive:focus-within {
+    transform: translateY(-9px) scale(1.012);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .pricing-card-interactive {
+      transition: none !important;
+      transform: none !important;
+    }
+    .pricing-card-interactive:hover,
+    .pricing-card-interactive:focus-within {
+      transform: none !important;
+    }
+  }
+}
+
+/* Global utility classes for SaaS polish */
+@layer utilities {
+  .subtle-border {
+    border-color: #E5E7EB;
+  }
+  
+  .glass-panel {
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+  }
+
+  /* Custom minimal scrollbar */
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+  ::-webkit-scrollbar-track {
+    background: #F8F9FA;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: #D1D5DB;
+    border-radius: 4px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: #9CA3AF;
+  }
+}
+
+/* Accessible and clean focus states */
+:focus-visible {
+  outline: 2px solid #16865B;
+  outline-offset: 2px;
+}

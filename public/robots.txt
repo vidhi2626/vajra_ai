@@ -1,0 +1,6 @@
+# Robots.txt for VAJRA AI
+User-agent: *
+Allow: /
+Disallow: /api/
+
+Sitemap: https://vajra.ai/sitemap.xml

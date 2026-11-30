@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 2340" width="1080" height="2340">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#202124"/>
+      <stop offset="50%" stop-color="#141517"/>
+      <stop offset="100%" stop-color="#0E563A"/>
+    </linearGradient>
+    <linearGradient id="emerald" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#16865B"/>
+      <stop offset="100%" stop-color="#0E563A"/>
+    </linearGradient>
+    <filter id="glow" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="40" result="blur" />
+      <feComposite in="SourceGraphic" in2="blur" operator="over" />
+    </filter>
+  </defs>
+
+  <!-- Canvas Background -->
+  <rect width="1080" height="2340" fill="url(#bg)"/>
+
+  <!-- Subtle ambient decorative glow rings -->
+  <circle cx="540" cy="900" r="420" fill="none" stroke="#16865B" stroke-width="2" stroke-opacity="0.25" stroke-dasharray="16 16"/>
+  <circle cx="540" cy="900" r="320" fill="none" stroke="#16865B" stroke-width="3" stroke-opacity="0.35"/>
+  <circle cx="540" cy="900" r="240" fill="#16865B" fill-opacity="0.08" filter="url(#glow)"/>
+
+  <!-- Logo Mark -->
+  <rect x="460" y="520" width="160" height="160" rx="40" fill="url(#emerald)"/>
+  <path d="M510 575 L540 635 L570 575" stroke="#FFFFFF" stroke-width="14" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+  <path d="M540 545 L540 575" stroke="#FFFFFF" stroke-width="14" stroke-linecap="round"/>
+
+  <!-- Headline -->
+  <text x="540" y="780" font-family="-apple-system, BlinkMacSystemFont, 'Inter', sans-serif" font-size="64" font-weight="800" fill="#FFFFFF" text-anchor="middle" letter-spacing="-1">
+    VAJRA AI
+  </text>
+  <text x="540" y="850" font-family="-apple-system, BlinkMacSystemFont, 'Inter', sans-serif" font-size="34" font-weight="600" fill="#16865B" text-anchor="middle" letter-spacing="4">
+    MOBILE REVIEW DEMONSTRATION
+  </text>
+
+  <!-- 5 Stars Icon Graphic -->
+  <g transform="translate(365, 930) scale(1.6)">
+    <polygon points="25,1 32,18 50,18 35,29 41,46 25,36 9,46 15,29 0,18 18,18" fill="#F59E0B"/>
+    <polygon points="65,1 72,18 90,18 75,29 81,46 65,36 49,46 55,29 40,18 58,18" fill="#F59E0B"/>
+    <polygon points="105,1 112,18 130,18 115,29 121,46 105,36 89,46 95,29 80,18 98,18" fill="#F59E0B"/>
+    <polygon points="145,1 152,18 170,18 155,29 161,46 145,36 129,46 135,29 120,18 138,18" fill="#F59E0B"/>
+    <polygon points="185,1 192,18 210,18 195,29 201,46 185,36 169,46 175,29 160,18 178,18" fill="#F59E0B"/>
+  </g>
+
+  <!-- Play Button graphic -->
+  <circle cx="540" cy="1260" r="100" fill="#16865B" filter="url(#glow)"/>
+  <polygon points="525,1210 525,1310 605,1260" fill="#FFFFFF"/>
+
+  <!-- Subtitle Text -->
+  <text x="540" y="1460" font-family="-apple-system, BlinkMacSystemFont, 'Inter', sans-serif" font-size="36" font-weight="500" fill="#E5E7EB" text-anchor="middle">
+    Tap to Watch Interactive Demonstration
+  </text>
+  <text x="540" y="1520" font-family="-apple-system, BlinkMacSystemFont, 'Inter', sans-serif" font-size="28" font-weight="400" fill="#9CA3AF" text-anchor="middle">
+    Point &amp; Scan • AI Review Drafting • 1-Tap Google Post
+  </text>
+
+  <!-- Step flow badge bar -->
+  <rect x="180" y="1660" width="720" height="120" rx="30" fill="#202124" stroke="#374151" stroke-width="2"/>
+  <text x="540" y="1732" font-family="-apple-system, BlinkMacSystemFont, 'Inter', sans-serif" font-size="28" font-weight="600" fill="#E5E7EB" text-anchor="middle">
+    18-Second Full Customer Review Journey
+  </text>
+</svg>
