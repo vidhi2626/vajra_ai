@@ -100,6 +100,8 @@ export const ContactUs: React.FC = () => {
       phone: formData.phone,
       subject: formData.subject,
       message: formData.message,
+    }).catch((err) => {
+      console.warn('[Firebase] Non-blocking inquiry save error:', err);
     });
 
     try {
