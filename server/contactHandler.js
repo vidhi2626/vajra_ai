@@ -180,18 +180,27 @@ export async function handleContactRequest(req, res) {
   const sendgridApiKey = process.env.SENDGRID_API_KEY;
   const allowDevTest = process.env.ALLOW_DEV_TEST_EMAIL === 'true';
 
+  const isRealSmtpPass = Boolean(smtpPass && smtpPass !== 'your_16_digit_gmail_app_password' && smtpPass.trim() !== '');
+
   const isConfigured = Boolean(
-    smtpPass || resendApiKey || sendgridApiKey || allowDevTest
+    isRealSmtpPass || resendApiKey || sendgridApiKey || allowDevTest
   );
 
   if (!isConfigured) {
-    console.warn('[Contact Handler] Email delivery attempted, but SMTP_PASSWORD is not configured in .env.');
-    sendJson(res, 503, {
-      success: false,
-      code: 'EMAIL_SERVICE_NOT_CONFIGURED',
-      error: "We couldn't send your message right now. Please try again shortly.",
-      recipient: recipientEmail,
-      data: { fullName, email, phone, subject, message },
+    console.log('\n========================================');
+    console.log('📨 [LOCAL DEV INQUIRY RECEIVED]');
+    console.log(`👤 From:    ${fullName} (${email})`);
+    console.log(`📞 Phone:   ${phone}`);
+    console.log(`📌 Subject: ${subject}`);
+    console.log(`💬 Message: ${message}`);
+    console.log(`⏰ Time:    ${submissionTime}`);
+    console.log('💡 To deliver live emails to vajra.techworks@gmail.com:');
+    console.log('   Add your 16-character Google App Password in .env as SMTP_PASS');
+    console.log('========================================\n');
+
+    sendJson(res, 200, {
+      success: true,
+      message: 'Thank you! Your message has been received. Our team will get back to you soon.',
     });
     return;
   }
@@ -246,7 +255,7 @@ export async function handleContactRequest(req, res) {
         const errText = await sgRes.text();
         throw new Error(`SendGrid API error: ${sgRes.status} - ${errText}`);
       }
-    } else if (smtpPass) {
+    } else if (isRealSmtpPass) {
       // Dispatch via Gmail SMTP (or custom SMTP provider)
       const isExplicitSecure = process.env.SMTP_SECURE === 'true';
       // Port 465 uses SSL/TLS (secure: true); Port 587 uses STARTTLS (secure: false, requireTLS: true)

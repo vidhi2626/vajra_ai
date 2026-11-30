@@ -3,6 +3,7 @@ import { SEO } from '../components/common/SEO';
 import { PageContainer } from '../components/common/PageContainer';
 import { SectionHeading } from '../components/common/SectionHeading';
 import { Button } from '../components/common/Button';
+import { saveInquiryToFirebase } from '../firebase';
 import {
   Mail,
   Clock,
@@ -91,6 +92,15 @@ export const ContactUs: React.FC = () => {
 
     setIsSubmitting(true);
     setErrorMessage('');
+
+    // Save copy of inquiry to Firebase Firestore (non-blocking)
+    saveInquiryToFirebase({
+      fullName: formData.fullName,
+      email: formData.email,
+      phone: formData.phone,
+      subject: formData.subject,
+      message: formData.message,
+    });
 
     try {
       const response = await fetch(contactApiUrl, {
