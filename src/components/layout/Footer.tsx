@@ -43,26 +43,14 @@ export const Footer: React.FC = () => {
           <div className="sm:col-span-2 md:col-span-3 lg:col-span-3 space-y-4">
             <Link
               to="/"
-              className="inline-flex items-center gap-2.5 group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-emerald rounded-lg"
+              className="inline-flex items-center group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-emerald rounded-lg"
               aria-label="VAJRA AI Homepage"
             >
-              <div className="w-9 h-9 rounded-xl bg-brand-emerald flex items-center justify-center text-white shadow-sm transition-transform duration-200 group-hover:scale-105">
-                <svg
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="2.5"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  className="w-4 h-4"
-                >
-                  <path d="M6 7l6 11 6-11" />
-                  <path d="M12 4v4" />
-                </svg>
-              </div>
-              <span className="text-xl font-extrabold tracking-tight text-brand-charcoal">
-                VAJRA <span className="text-brand-emerald">AI</span>
-              </span>
+              <img
+                src="/assets/images/vajra-logo.png"
+                alt="VAJRA AI Logo"
+                className="h-9 sm:h-10 w-auto object-contain transition-transform duration-200 group-hover:scale-[1.02]"
+              />
             </Link>
 
             <p className="text-xs sm:text-sm text-brand-grey max-w-sm leading-relaxed">

@@ -15,6 +15,8 @@ describe('Navigation Components Verification', () => {
 
       // Logo
       expect(screen.getByLabelText('VAJRA AI Homepage')).toBeInTheDocument();
+      const navLogoImg = screen.getByAltText('VAJRA AI Logo');
+      expect(navLogoImg).toHaveAttribute('src', '/assets/images/vajra-logo.png');
 
       // Navigation Items
       expect(screen.getByRole('link', { name: /^Home$/i })).toHaveAttribute('href', '/');
@@ -66,6 +68,10 @@ describe('Navigation Components Verification', () => {
           <Footer />
         </MemoryRouter>
       );
+
+      // Logo
+      expect(screen.getByLabelText('VAJRA AI Homepage')).toBeInTheDocument();
+      expect(screen.getByAltText('VAJRA AI Logo')).toHaveAttribute('src', '/assets/images/vajra-logo.png');
 
       // Group headings
       expect(screen.getByText('Company')).toBeInTheDocument();

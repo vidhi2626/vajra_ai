@@ -70,9 +70,12 @@ describe('Homepage Design & Visual Identity', () => {
     expect(
       screen.getByRole('heading', { name: /Predictable Plans for Every Stage of Growth/i })
     ).toBeInTheDocument();
-    expect(screen.getByText(/Free Trial \/ Pilot/i)).toBeInTheDocument();
-    expect(screen.getByText(/Growth & Professional/i)).toBeInTheDocument();
-    expect(screen.getByText(/Multi-Location Enterprise/i)).toBeInTheDocument();
+    expect(screen.getByRole('heading', { name: /Starter Plan/i })).toBeInTheDocument();
+    expect(screen.getByRole('heading', { name: /Growth Plan/i })).toBeInTheDocument();
+    expect(screen.getByRole('heading', { name: /Business Pro Plan/i })).toBeInTheDocument();
+    expect(screen.getByText('₹999')).toBeInTheDocument();
+    expect(screen.getByText('₹1,699')).toBeInTheDocument();
+    expect(screen.getByText('₹2,199')).toBeInTheDocument();
     expect(
       screen.getByRole('link', { name: /View All Pricing Plans & FAQs/i })
     ).toHaveAttribute('href', '/pricing');
@@ -172,20 +175,25 @@ describe('Homepage Design & Visual Identity', () => {
     ).not.toBeInTheDocument();
   });
 
-  it('toggles billing cycle on the Homepage Pricing Plans section', () => {
+  it('renders annual pricing plans with clear OR standee alternatives and no monthly toggle on Homepage', () => {
     render(
       <MemoryRouter>
         <Home />
       </MemoryRouter>
     );
 
-    // Initial monthly pricing: $49
-    expect(screen.getAllByText('$49').length).toBeGreaterThanOrEqual(1);
-
-    // Click Half-Yearly Billing
-    const halfYearlyBtns = screen.getAllByRole('button', { name: /Half-Yearly Billing/i });
-    fireEvent.click(halfYearlyBtns[0]);
-    expect(screen.getAllByText('$39').length).toBeGreaterThanOrEqual(1);
+    expect(screen.queryByRole('button', { name: /Monthly Billing/i })).not.toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: /Half-Yearly Billing/i })).not.toBeInTheDocument();
+    expect(screen.getByText('1 PVC QR Standee')).toBeInTheDocument();
+    expect(screen.getByText('2 Cardboard QR Standees')).toBeInTheDocument();
+    expect(screen.getByText('2 PVC NFC QR Standees')).toBeInTheDocument();
+    expect(screen.getByText('1 Acrylic QR Standee')).toBeInTheDocument();
+    expect(screen.getByText('5 Cardboard QR Standees')).toBeInTheDocument();
+    expect(screen.getByText('2 Acrylic NFC QR Standees')).toBeInTheDocument();
+    expect(screen.getByText('5 PVC QR Standees')).toBeInTheDocument();
+    expect(screen.getByText('8 Cardboard QR Standees')).toBeInTheDocument();
+    expect(screen.getByText('Up to 5 Table Acrylic QR Standees')).toBeInTheDocument();
+    expect(screen.getAllByText('OR').length).toBe(5);
   });
 
   it('confirms Smartphone Demonstration section is removed from Home', () => {

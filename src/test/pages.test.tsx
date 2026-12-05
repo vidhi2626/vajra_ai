@@ -89,7 +89,7 @@ describe('Phase 3: All Individual Website Pages Verification', () => {
   });
 
   describe('3. Pricing Page (/pricing)', () => {
-    it('toggles billing cycle between monthly and half-yearly and expands FAQ accordion', () => {
+    it('renders Starter, Growth, Business Pro annual plans, OR standee options, and FAQ accordion without comparison table', () => {
       render(
         <MemoryRouter>
           <Pricing />
@@ -98,25 +98,34 @@ describe('Phase 3: All Individual Website Pages Verification', () => {
 
       expect(screen.getByRole('heading', { name: /Simple, Transparent SaaS Pricing/i })).toBeInTheDocument();
 
-      // Default monthly pricing
-      expect(screen.getByText('$49')).toBeInTheDocument();
+      // Annual prices (no monthly billing)
+      expect(screen.queryByRole('button', { name: /Monthly Billing/i })).not.toBeInTheDocument();
+      expect(screen.getByText('₹999')).toBeInTheDocument();
+      expect(screen.getByText('₹1,699')).toBeInTheDocument();
+      expect(screen.getByText('₹2,199')).toBeInTheDocument();
 
-      // Switch to half-yearly
-      const halfYearlyBtn = screen.getByRole('button', { name: /^Half-Yearly Billing$/i });
-      fireEvent.click(halfYearlyBtn);
-      expect(screen.getByText('$39')).toBeInTheDocument();
+      // Standee options with prominent OR separation (5 in cards)
+      expect(screen.getAllByText('OR').length).toBe(5);
+      expect(screen.getByText('1 PVC QR Standee')).toBeInTheDocument();
+      expect(screen.getByText('2 Cardboard QR Standees')).toBeInTheDocument();
+      expect(screen.getByText('2 PVC NFC QR Standees')).toBeInTheDocument();
+      expect(screen.getByText('1 Acrylic QR Standee')).toBeInTheDocument();
+      expect(screen.getByText('5 Cardboard QR Standees')).toBeInTheDocument();
+      expect(screen.getByText('2 Acrylic NFC QR Standees')).toBeInTheDocument();
+      expect(screen.getByText('5 PVC QR Standees')).toBeInTheDocument();
+      expect(screen.getByText('8 Cardboard QR Standees')).toBeInTheDocument();
+
+      // Table Acrylic QR Standees only in Business Pro
+      expect(screen.getByText('Up to 5 Table Acrylic QR Standees')).toBeInTheDocument();
+
+      // Ensure Feature Comparison table is removed
+      expect(screen.queryByRole('heading', { name: /Compare Plans Side by Side/i })).not.toBeInTheDocument();
+      expect(screen.queryByText(/FEATURE COMPARISON/i)).not.toBeInTheDocument();
 
       // Test FAQ accordion in pricing
-      const faqBtn = screen.getByRole('button', { name: /Can I switch between monthly and half-yearly billing\?/i });
+      const faqBtn = screen.getByRole('button', { name: /How do the standee options in each plan work\?/i });
       fireEvent.click(faqBtn);
-      expect(screen.getByText(/Half-yearly billing includes discounted rates/i)).toBeInTheDocument();
-
-      // Ensure removed FAQ question is NOT present
-      expect(screen.queryByText(/Are physical acrylic or PVC standees included\?/i)).not.toBeInTheDocument();
-
-      // Ensure Feature Comparison section is removed
-      expect(screen.queryByText(/Comprehensive Feature Comparison/i)).not.toBeInTheDocument();
-      expect(screen.queryByText(/DETAILED BREAKDOWN/i)).not.toBeInTheDocument();
+      expect(screen.getByText(/multiple standee material options separated by "OR"/i)).toBeInTheDocument();
     });
   });
 

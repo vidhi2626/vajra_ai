@@ -64,34 +64,14 @@ export const Navbar: React.FC = () => {
           {/* Logo */}
           <Link
             to="/"
-            className="flex items-center gap-2 sm:gap-2.5 group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-emerald rounded-lg py-1 px-1 -ml-1 shrink-0"
+            className="flex items-center group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-emerald rounded-lg py-1 px-1 -ml-1 shrink-0"
             aria-label="VAJRA AI Homepage"
           >
-            <div className="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-brand-emerald flex items-center justify-center text-white shadow-sm transition-transform duration-200 group-hover:scale-105 shrink-0">
-              <svg
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="2.5"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                className="w-4 h-4 sm:w-5 sm:h-5"
-              >
-                <path d="M6 7l6 11 6-11" />
-                <path d="M12 4v4" />
-              </svg>
-            </div>
-            <div className="flex flex-col">
-              <span className="text-lg sm:text-xl font-extrabold tracking-tight text-brand-charcoal leading-none flex items-center gap-1.5">
-                VAJRA
-                <span className="text-[10px] sm:text-xs font-bold px-1.5 py-0.5 rounded bg-brand-emerald-light text-brand-emerald tracking-wide">
-                  AI
-                </span>
-              </span>
-              <span className="text-[9px] sm:text-[10px] tracking-wider text-brand-grey font-medium uppercase mt-0.5 truncate">
-                AI Review & Reputation
-              </span>
-            </div>
+            <img
+              src="/assets/images/vajra-logo.png"
+              alt="VAJRA AI Logo"
+              className="h-8 sm:h-10 w-auto object-contain transition-transform duration-200 group-hover:scale-[1.02]"
+            />
           </Link>
 
           {/* Desktop Navigation */}

@@ -24,7 +24,7 @@ export const Home: React.FC = () => {
               "@id": "https://vajra.ai/#organization",
               "name": "VAJRA AI",
               "url": "https://vajra.ai",
-              "logo": "https://vajra.ai/assets/images/demo-poster.svg",
+              "logo": "https://vajra.ai/assets/images/vajra-logo.png",
               "description": "Intelligent review collection, smart tabletop QR stands, and AI review assistance platform."
             },
             {
