@@ -6,7 +6,7 @@ import { Footer } from '../components/layout/Footer';
 
 describe('Navigation Components Verification', () => {
   describe('Navbar Component', () => {
-    it('renders logo, all main navigation items, and Get Started CTA', () => {
+    it('renders logo and all main navigation items without Get Started CTA', () => {
       render(
         <MemoryRouter initialEntries={['/']}>
           <Navbar />
@@ -27,10 +27,8 @@ describe('Navigation Components Verification', () => {
       expect(screen.getByRole('link', { name: /^About Us$/i })).toHaveAttribute('href', '/about-us');
       expect(screen.getByRole('link', { name: /^Contact Us$/i })).toHaveAttribute('href', '/contact-us');
 
-      // Desktop CTA
-      const getStartedLinks = screen.getAllByRole('link', { name: /Get Started/i });
-      expect(getStartedLinks.length).toBeGreaterThanOrEqual(1);
-      expect(getStartedLinks[0]).toHaveAttribute('href', '/contact-us');
+      // Get Started CTA removed from Navbar
+      expect(screen.queryByRole('link', { name: /Get Started/i })).not.toBeInTheDocument();
     });
 
     it('toggles mobile menu on hamburger button click and allows closing', () => {

@@ -16,7 +16,6 @@ export const TermsAndConditions: React.FC = () => {
       <PageContainer
         paddingY="md"
         size="md"
-        breadcrumbs={[{ label: 'Terms & Conditions' }]}
       >
         <SectionHeading
           badge="LEGAL & REGULATORY GOVERNANCE"

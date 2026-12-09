@@ -1,5 +1,4 @@
 import React from 'react';
-import { SectionHeading } from '../common/SectionHeading';
 import { Button } from '../common/Button';
 import { QrCode, Sparkles, MapPin, BarChart3, ArrowRight } from 'lucide-react';
 
@@ -38,13 +37,16 @@ export const HowItWorksPreview: React.FC = () => {
   return (
     <section className="py-20 sm:py-28 bg-white">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <SectionHeading
-          badge="30-SECOND WORKFLOW"
-          title="From Customer Scan to 5-Star Review in 4 Simple Steps"
-          subtitle="Designed with zero friction for your guests, and zero administrative headaches for your team."
-          align="center"
-          size="md"
-        />
+        <div className="text-center max-w-4xl mx-auto">
+          <h2 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold tracking-tight text-brand-charcoal leading-snug">
+            How VAJRA AI Collects{' '}
+            <span className="text-brand-emerald">Better Customer Reviews</span>{' '}
+            in 4 Steps
+          </h2>
+          <p className="mt-3 sm:mt-4 text-sm sm:text-base lg:text-lg text-brand-grey max-w-2xl mx-auto leading-relaxed">
+            Designed with zero friction for your guests, and zero administrative headaches for your team.
+          </p>
+        </div>
 
         {/* 4 Interactive Process Steps */}
         <div className="mt-12 sm:mt-16 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 sm:gap-6 relative">

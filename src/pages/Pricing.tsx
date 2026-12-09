@@ -70,10 +70,7 @@ export const Pricing: React.FC = () => {
           ],
         }}
       />
-      <PageContainer
-        paddingY="md"
-        breadcrumbs={[{ label: 'Pricing' }]}
-      >
+      <PageContainer paddingY="md">
         <SectionHeading
           badge="PREDICTABLE ANNUAL INVESTMENT"
           title="Simple, Transparent SaaS Pricing"

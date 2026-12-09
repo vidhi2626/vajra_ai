@@ -17,7 +17,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onWatchDemo }) => {
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Main Hero Header */}
-        <div className="text-center max-w-4xl mx-auto">
+        <div className="text-center max-w-6xl mx-auto">
           {/* Eyebrow Badge */}
           <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-semibold text-brand-emerald bg-brand-emerald-light border border-brand-emerald/20 shadow-xs mb-6 animate-fade-in">
             <span className="w-2 h-2 rounded-full bg-brand-emerald animate-pulse" />
@@ -33,7 +33,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onWatchDemo }) => {
           </h1>
 
           {/* Supporting Product Description */}
-          <p className="mt-5 sm:mt-6 text-base sm:text-lg lg:text-xl text-brand-grey max-w-2xl mx-auto leading-relaxed">
+          <p className="mt-5 sm:mt-6 text-base sm:text-lg lg:text-xl text-brand-grey max-w-4xl mx-auto leading-relaxed">
             VAJRA AI automates customer review collection right at the point of experience. Smart QR codes, AI-assisted review drafting, and 1-tap Google redirection make leaving feedback effortless for customers while protecting your business reputation.
           </p>
 

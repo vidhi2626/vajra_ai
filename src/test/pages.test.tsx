@@ -52,18 +52,20 @@ describe('Phase 3: All Individual Website Pages Verification', () => {
   });
 
   describe('2. Why Choose Us Page (/why-choose-us)', () => {
-    it('renders hero, 6 key benefits, visual comparison, and final CTA', () => {
+    it('renders 6 key benefits, visual comparison, and final CTA without hero banner or breadcrumbs', () => {
       render(
         <MemoryRouter>
           <WhyChooseUs />
         </MemoryRouter>
       );
 
-      // Hero
-      expect(screen.getByRole('heading', { name: /Why Businesses Choose VAJRA AI/i })).toBeInTheDocument();
-      expect(
-        screen.getByText(/Turn everyday customer experiences into meaningful feedback and authentic Google reviews with a simple AI-powered QR experience/i)
-      ).toBeInTheDocument();
+      // Removed hero & breadcrumbs must be absent
+      expect(screen.queryByRole('navigation', { name: /Breadcrumb/i })).not.toBeInTheDocument();
+      expect(screen.queryByText(/The VAJRA AI Advantage/i)).not.toBeInTheDocument();
+      expect(screen.queryByRole('heading', { name: /Why Businesses Choose VAJRA AI/i })).not.toBeInTheDocument();
+
+      // Primary heading & 6 Key Benefits
+      expect(screen.getByRole('heading', { name: /Engineered for Simplicity & Real Results/i })).toBeInTheDocument();
 
       // 6 Key Benefits
       expect(screen.getByRole('heading', { name: /Easy QR-Based Experience/i })).toBeInTheDocument();
@@ -78,13 +80,13 @@ describe('Phase 3: All Individual Website Pages Verification', () => {
       expect(screen.getByRole('heading', { name: /Traditional Review Collection/i })).toBeInTheDocument();
       expect(screen.getByRole('heading', { name: /The VAJRA AI Approach/i })).toBeInTheDocument();
 
-      // Final CTA
+      // Final CTA only (top Hero CTA button removed)
       expect(screen.getByRole('heading', { name: /Ready to Grow Your Online Reputation\?/i })).toBeInTheDocument();
       expect(
         screen.getByText(/Make it easier for customers to share genuine experiences with VAJRA AI/i)
       ).toBeInTheDocument();
       const getStartedLinks = screen.getAllByRole('link', { name: /Get Started with VAJRA AI/i });
-      expect(getStartedLinks.length).toBeGreaterThanOrEqual(1);
+      expect(getStartedLinks).toHaveLength(1);
     });
   });
 

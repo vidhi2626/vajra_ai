@@ -44,22 +44,23 @@ describe('Homepage Design & Visual Identity', () => {
       })
     ).not.toBeInTheDocument();
 
-    // Key Features (7 Capabilities in Expandable List)
+    // Key Features (6 Capabilities Grid, Centralized Review Management removed)
     expect(
       screen.getByRole('heading', { name: /Everything You Need to Dominate Local Reputation/i })
     ).toBeInTheDocument();
     expect(screen.getByText(/AI-Powered Review Generation/i)).toBeInTheDocument();
     expect(screen.getByText(/QR-Based Review Collection/i)).toBeInTheDocument();
     expect(screen.getByText(/Google Review Redirection/i)).toBeInTheDocument();
-    expect(screen.getByText(/Centralized Review Management/i)).toBeInTheDocument();
+    expect(screen.queryByText(/Centralized Review Management/i)).not.toBeInTheDocument();
     expect(screen.getByText(/Business & Sentiment Analytics/i)).toBeInTheDocument();
     expect(screen.getByText(/Custom Branded QR Designs/i)).toBeInTheDocument();
     expect(screen.getByText(/Customer Engagement & Private Recovery/i)).toBeInTheDocument();
 
-    // Four-Step Workflow (Preserved with button)
+    // Four-Step Workflow (Preserved with button, 30-SECOND WORKFLOW badge removed)
+    expect(screen.queryByText(/30-SECOND WORKFLOW/i)).not.toBeInTheDocument();
     expect(
       screen.getByRole('heading', {
-        name: /From Customer Scan to 5-Star Review in 4 Simple Steps/i,
+        name: /How VAJRA AI Collects Better Customer Reviews in 4 Steps/i,
       })
     ).toBeInTheDocument();
     expect(
@@ -138,41 +139,23 @@ describe('Homepage Design & Visual Identity', () => {
     ).not.toBeInTheDocument();
   });
 
-  it('interactively expands and collapses the seven feature cards one at a time', () => {
+  it('renders all six capability cards with badges and descriptions cleanly', () => {
     render(
       <MemoryRouter>
         <Home />
       </MemoryRouter>
     );
 
-    // Initially all 7 titles are in the document
-    const feature1Btn = screen.getByRole('button', { name: /AI-Powered Review Generation/i });
-    const feature2Btn = screen.getByRole('button', { name: /QR-Based Review Collection/i });
-
-    expect(feature1Btn).toHaveAttribute('aria-expanded', 'false');
-    expect(feature2Btn).toHaveAttribute('aria-expanded', 'false');
-
-    // Click Feature 1 to expand
-    fireEvent.click(feature1Btn);
-    expect(feature1Btn).toHaveAttribute('aria-expanded', 'true');
+    expect(screen.queryByText(/Centralized Review Management/i)).not.toBeInTheDocument();
     expect(
       screen.getByText(/When guests scan the QR code, VAJRA AI prompts them for quick highlights/i)
     ).toBeInTheDocument();
-
-    // Click Feature 2: Feature 1 collapses, Feature 2 expands
-    fireEvent.click(feature2Btn);
-    expect(feature1Btn).toHaveAttribute('aria-expanded', 'false');
-    expect(feature2Btn).toHaveAttribute('aria-expanded', 'true');
     expect(
       screen.getByText(/Deploy custom QR stands on tables, counter displays, checkout receipts/i)
     ).toBeInTheDocument();
-
-    // Click Feature 2 again to collapse
-    fireEvent.click(feature2Btn);
-    expect(feature2Btn).toHaveAttribute('aria-expanded', 'false');
     expect(
-      screen.queryByText(/Deploy custom QR stands on tables, counter displays, checkout receipts/i)
-    ).not.toBeInTheDocument();
+      screen.getByText(/Seamless 1-tap deep links automatically open the native Google Maps review dialog/i)
+    ).toBeInTheDocument();
   });
 
   it('renders annual pricing plans with clear OR standee alternatives and no monthly toggle on Homepage', () => {

@@ -8,7 +8,7 @@ export const FinalCTASection: React.FC = () => {
       {/* Background Accent Gradients */}
       <div className="absolute inset-0 bg-gradient-to-b from-brand-offwhite via-white to-brand-emerald-light/20 -z-10" />
 
-      <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="rounded-3xl border border-brand-border bg-white p-6 sm:p-10 lg:p-16 shadow-elevated text-center relative overflow-hidden">
           {/* Top Badge */}
           <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-semibold text-brand-emerald bg-brand-emerald-light border border-brand-emerald/20 shadow-xs mb-6">
@@ -17,13 +17,13 @@ export const FinalCTASection: React.FC = () => {
           </div>
 
           {/* Heading */}
-          <h2 className="text-2xl sm:text-4xl lg:text-5xl font-extrabold text-brand-charcoal tracking-tight max-w-3xl mx-auto leading-tight break-words">
+          <h2 className="text-2xl sm:text-4xl lg:text-5xl font-extrabold text-brand-charcoal tracking-tight max-w-4xl mx-auto leading-tight break-words">
             Ready to Supercharge Your{' '}
             <span className="text-brand-emerald">Google Star Rating</span>?
           </h2>
 
           {/* Paragraph */}
-          <p className="mt-4 sm:mt-5 text-base sm:text-lg text-brand-grey max-w-2xl mx-auto leading-relaxed">
+          <p className="mt-4 sm:mt-5 text-base sm:text-lg text-brand-grey max-w-3xl mx-auto leading-relaxed">
             Deploy smart tabletop and counter QR touchpoints, automate customer review drafting with AI, and capture authentic 5-star feedback before guests leave your door.
           </p>
 

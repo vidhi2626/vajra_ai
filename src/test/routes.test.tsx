@@ -17,7 +17,7 @@ describe('VAJRA AI Route Architecture Verification', () => {
     },
     {
       path: '/why-choose-us',
-      expectedHeading: /Why Businesses Choose VAJRA AI/i,
+      expectedHeading: /Engineered for Simplicity & Real Results/i,
       routeName: 'Why Choose Us',
     },
     {
@@ -77,6 +77,9 @@ describe('VAJRA AI Route Architecture Verification', () => {
       const homeLinks = screen.getAllByLabelText(/VAJRA AI Homepage/i);
       expect(homeLinks.length).toBe(2);
       expect(screen.getByText(/All Systems Operational/i)).toBeInTheDocument();
+
+      // Confirm breadcrumb navigation is absent across all pages
+      expect(screen.queryByRole('navigation', { name: /Breadcrumb/i })).not.toBeInTheDocument();
     });
   });
 

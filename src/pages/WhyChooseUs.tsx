@@ -87,38 +87,14 @@ export const WhyChooseUs: React.FC = () => {
         }}
       />
 
-      <PageContainer paddingY="lg" breadcrumbs={[{ label: 'Why Choose Us' }]}>
-        {/* SECTION 1: HERO */}
-        <section className="text-center max-w-3xl mx-auto pt-2 pb-12 sm:pb-16">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-brand-emerald-light border border-brand-emerald/20 text-brand-emerald text-xs font-bold uppercase tracking-wider mb-5">
-            The VAJRA AI Advantage
-          </div>
-          <h1 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-brand-charcoal tracking-tight leading-tight">
-            Why Businesses Choose VAJRA AI
-          </h1>
-          <p className="mt-4 sm:mt-5 text-base sm:text-lg text-brand-grey leading-relaxed">
-            Turn everyday customer experiences into meaningful feedback and authentic Google reviews with a simple AI-powered QR experience.
-          </p>
-          <div className="mt-7 sm:mt-8 flex justify-center">
-            <Button
-              to="/contact-us"
-              variant="primary"
-              size="lg"
-              className="shadow-sm hover:shadow-md transition-shadow"
-              iconRight={<ArrowRight className="w-4 h-4" />}
-            >
-              Get Started with VAJRA AI
-            </Button>
-          </div>
-        </section>
-
-        {/* SECTION 2: KEY BENEFITS (Compact Cards Grid) */}
-        <section className="pt-4 pb-16 sm:pb-20">
+      <PageContainer paddingY="md">
+        {/* KEY BENEFITS (Compact Cards Grid) */}
+        <section className="pt-2 pb-16 sm:pb-20">
           <div className="text-center max-w-2xl mx-auto mb-10 sm:mb-12">
-            <h2 className="text-2xl sm:text-3xl font-bold text-brand-charcoal">
+            <h1 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-brand-charcoal tracking-tight">
               Engineered for Simplicity & Real Results
-            </h2>
-            <p className="mt-2 text-sm sm:text-base text-brand-grey">
+            </h1>
+            <p className="mt-3 text-sm sm:text-base text-brand-grey">
               Everything your business needs to turn happy customers into vocal advocates.
             </p>
           </div>

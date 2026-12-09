@@ -73,10 +73,7 @@ export const Customization: React.FC = () => {
         description="Design bespoke tabletop QR standees, waterproof vinyl window stickers, and branded digital mobile review pages tailored to your enterprise identity."
         canonicalPath="/customization"
       />
-      <PageContainer
-        paddingY="md"
-        breadcrumbs={[{ label: 'Customization' }]}
-      >
+      <PageContainer paddingY="md">
         <SectionHeading
           badge="BRAND IDENTITY & HARDWARE"
           title="Make VRAJA AI Your Own with Custom Branding"

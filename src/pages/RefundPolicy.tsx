@@ -16,7 +16,6 @@ export const RefundPolicy: React.FC = () => {
       <PageContainer
         paddingY="md"
         size="md"
-        breadcrumbs={[{ label: 'Refund Policy' }]}
       >
         <SectionHeading
           badge="TRANSPARENCY & BILLING"

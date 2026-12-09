@@ -1,7 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { NavLink, Link, useLocation } from 'react-router-dom';
-import { Menu, X, ArrowRight, Sparkles } from 'lucide-react';
-import { Button } from '../common/Button';
+import { Menu, X } from 'lucide-react';
 
 interface NavItem {
   label: string;
@@ -55,92 +54,79 @@ export const Navbar: React.FC = () => {
 
   return (
     <header
-      className={`sticky top-0 z-50 w-full bg-white/95 backdrop-blur-md transition-shadow duration-200 border-b border-brand-border ${
+      className={`sticky top-0 z-50 w-full bg-white/95 backdrop-blur-md transition-all duration-200 border-b border-brand-border ${
         scrolled ? 'shadow-sm' : ''
       }`}
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex items-center justify-between h-18 sm:h-20">
-          {/* Logo */}
+        <div className="flex items-center justify-between lg:grid lg:grid-cols-[1fr_auto_1fr] lg:items-center h-18 sm:h-20 gap-4">
+          {/* Left: Logo */}
           <Link
             to="/"
-            className="flex items-center group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-emerald rounded-lg py-1 px-1 -ml-1 shrink-0"
+            className="flex items-center justify-self-start group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-emerald rounded-lg py-1 px-1 -ml-1 shrink-0"
             aria-label="VAJRA AI Homepage"
           >
             <img
               src="/assets/images/vajra-logo.png"
               alt="VAJRA AI Logo"
-              className="h-8 sm:h-10 w-auto object-contain transition-transform duration-200 group-hover:scale-[1.02]"
+              className="h-8 sm:h-9 lg:h-10 w-auto object-contain transition-transform duration-200 group-hover:scale-[1.02]"
             />
           </Link>
 
-          {/* Desktop Navigation */}
-          <nav className="hidden lg:flex items-center space-x-1" aria-label="Main Navigation">
+          {/* Center: Desktop Navigation Bar (Exact Center) */}
+          <nav
+            className="hidden lg:flex lg:justify-self-center items-center gap-1 p-1.5 rounded-2xl bg-brand-offwhite/90 border border-brand-border/80 shadow-subtle"
+            aria-label="Main Navigation"
+          >
             {navItems.map((item) => (
               <NavLink
                 key={item.path}
                 to={item.path}
                 end={item.path === '/'}
                 className={({ isActive }) =>
-                  `relative px-3.5 py-2 text-sm font-medium rounded-lg transition-all duration-150 ${
+                  `relative whitespace-nowrap px-3 xl:px-3.5 py-1.5 text-[13px] xl:text-sm font-medium rounded-xl transition-all duration-150 ${
                     isActive
-                      ? 'text-brand-emerald font-semibold bg-brand-emerald-light/60'
-                      : 'text-brand-charcoal/80 hover:text-brand-emerald hover:bg-brand-offwhite'
+                      ? 'bg-white text-brand-emerald font-semibold shadow-xs border border-brand-emerald/20'
+                      : 'text-brand-charcoal/80 hover:text-brand-emerald hover:bg-white/70 border border-transparent'
                   }`
                 }
               >
-                {({ isActive }) => (
-                  <>
-                    <span>{item.label}</span>
-                    {isActive && (
-                      <span className="absolute bottom-0 left-3 right-3 h-0.5 bg-brand-emerald rounded-full" />
-                    )}
-                  </>
-                )}
+                {item.label}
               </NavLink>
             ))}
           </nav>
 
-          {/* Desktop CTA Button */}
-          <div className="hidden lg:flex items-center gap-3">
-            <Button
-              to="/contact-us"
-              variant="primary"
-              size="md"
-              iconRight={<ArrowRight className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-0.5" />}
-            >
-              Get Started
-            </Button>
-          </div>
-
-          {/* Mobile Menu Toggle Button */}
-          <div className="flex lg:hidden items-center">
-            <button
-              type="button"
-              onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-              className="p-2 sm:p-2.5 min-w-[44px] min-h-[44px] flex items-center justify-center rounded-xl text-brand-charcoal hover:bg-brand-offwhite focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-emerald transition-colors"
-              aria-expanded={mobileMenuOpen}
-              aria-label={mobileMenuOpen ? 'Close navigation menu' : 'Open navigation menu'}
-            >
-              {mobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
-            </button>
+          {/* Right: Balancing Spacer on Desktop + Mobile Hamburger Toggle */}
+          <div className="flex items-center justify-end lg:justify-self-end">
+            <div className="hidden lg:block" aria-hidden="true" />
+            <div className="flex lg:hidden items-center">
+              <button
+                type="button"
+                onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+                className="p-2 sm:p-2.5 min-w-[44px] min-h-[44px] flex items-center justify-center rounded-xl text-brand-charcoal hover:bg-brand-offwhite focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-emerald transition-colors"
+                aria-expanded={mobileMenuOpen}
+                aria-label={mobileMenuOpen ? 'Close navigation menu' : 'Open navigation menu'}
+              >
+                {mobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
+              </button>
+            </div>
           </div>
         </div>
       </div>
 
-      {/* Mobile Slide-out / Dropdown Menu */}
+      {/* Mobile / Tablet Slide-out Dropdown Menu */}
       {mobileMenuOpen && (
         <div className="lg:hidden border-t border-brand-border bg-white animate-fadeIn">
           {/* Backdrop for click outside */}
           <div
-            className="fixed inset-0 top-20 bg-black/20 backdrop-blur-xs z-40"
+            className="fixed inset-0 top-18 sm:top-20 bg-black/20 backdrop-blur-xs z-40"
             onClick={() => setMobileMenuOpen(false)}
             aria-hidden="true"
           />
 
           {/* Menu Drawer */}
-          <div className="relative z-50 bg-white max-h-[calc(100vh-5rem)] overflow-y-auto px-4 pt-4 pb-8 space-y-4 shadow-xl">
-            <nav className="flex flex-col space-y-1" aria-label="Mobile Navigation">
+          <div className="relative z-50 bg-white max-h-[calc(100vh-4.5rem)] sm:max-h-[calc(100vh-5rem)] overflow-y-auto px-4 sm:px-6 pt-4 pb-8 space-y-4 shadow-xl">
+            <nav className="grid grid-cols-1 sm:grid-cols-2 gap-1 sm:gap-2" aria-label="Mobile Navigation">
               {navItems.map((item) => (
                 <NavLink
                   key={item.path}
@@ -172,7 +158,7 @@ export const Navbar: React.FC = () => {
               <div className="text-xs font-semibold text-brand-grey uppercase tracking-wider px-4 mb-2">
                 Support & Information
               </div>
-              <div className="grid grid-cols-2 gap-1">
+              <div className="grid grid-cols-2 sm:grid-cols-4 gap-1 sm:gap-2">
                 <Link
                   to="/faq"
                   onClick={() => setMobileMenuOpen(false)}
@@ -202,20 +188,6 @@ export const Navbar: React.FC = () => {
                   Refund Policy
                 </Link>
               </div>
-            </div>
-
-            {/* Mobile CTA */}
-            <div className="pt-2">
-              <Button
-                to="/contact-us"
-                variant="primary"
-                size="lg"
-                fullWidth
-                iconRight={<Sparkles className="w-4 h-4" />}
-                onClick={() => setMobileMenuOpen(false)}
-              >
-                Get Started
-              </Button>
             </div>
           </div>
         </div>

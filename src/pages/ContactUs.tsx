@@ -172,10 +172,7 @@ export const ContactUs: React.FC = () => {
           description: 'Contact form and inquiry channels for VAJRA AI enterprise sales and support.',
         }}
       />
-      <PageContainer
-        paddingY="md"
-        breadcrumbs={[{ label: 'Contact Us' }]}
-      >
+      <PageContainer paddingY="md">
         <SectionHeading
           badge="GET IN TOUCH"
           title="Start Your AI Transformation & Contact Us"

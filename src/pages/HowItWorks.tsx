@@ -28,10 +28,7 @@ export const HowItWorks: React.FC = () => {
           ]
         }}
       />
-      <PageContainer
-        paddingY="md"
-        breadcrumbs={[{ label: 'How It Works' }]}
-      >
+      <PageContainer paddingY="md">
         {/* Dedicated Mobile Product Demonstration Section */}
         <div className="rounded-3xl border border-brand-border bg-brand-offwhite p-6 sm:p-10 shadow-elevated">
           <div className="max-w-3xl mx-auto text-center mb-8">

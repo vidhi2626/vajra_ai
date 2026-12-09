@@ -165,10 +165,7 @@ export const FAQ: React.FC = () => {
           })),
         }}
       />
-      <PageContainer
-        paddingY="md"
-        breadcrumbs={[{ label: 'FAQ' }]}
-      >
+      <PageContainer paddingY="md">
         <SectionHeading
           badge="HELP & ANSWERS"
           title="Frequently Asked Questions: Everything You Need to Know"

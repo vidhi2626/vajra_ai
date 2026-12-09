@@ -20,7 +20,7 @@ const VIEWPORTS = [
 const ALL_ROUTES = [
   { path: '/', expectedHeading: /Great Service Deserves Great Reviews/i },
   { path: '/how-it-works', expectedHeading: /Experience the 18-Second Mobile Customer Journey/i },
-  { path: '/why-choose-us', expectedHeading: /Why Businesses Choose VAJRA AI/i },
+  { path: '/why-choose-us', expectedHeading: /Engineered for Simplicity & Real Results/i },
   { path: '/pricing', expectedHeading: /Simple, Transparent SaaS Pricing/i },
   { path: '/customization', expectedHeading: /Make VRAJA AI Your Own with Custom Branding/i },
   { path: '/about-us', expectedHeading: /Reliable Automation for Better Customer Reviews/i },

@@ -16,7 +16,6 @@ export const PrivacyPolicy: React.FC = () => {
       <PageContainer
         paddingY="md"
         size="md"
-        breadcrumbs={[{ label: 'Privacy Policy' }]}
       >
         <SectionHeading
           badge="DATA INTEGRITY & SECURITY"
