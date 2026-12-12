@@ -76,7 +76,10 @@ describe('VAJRA AI Route Architecture Verification', () => {
       // Ensure Navbar and Footer are both rendered on each page
       const homeLinks = screen.getAllByLabelText(/VAJRA AI Homepage/i);
       expect(homeLinks.length).toBe(2);
-      expect(screen.getByText(/All Systems Operational/i)).toBeInTheDocument();
+      expect(screen.getByText(/© \d{4} VAJRA AI, Inc\. All rights reserved\./i)).toBeInTheDocument();
+      expect(screen.queryByText(/All Systems Operational/i)).not.toBeInTheDocument();
+      expect(screen.queryByText(/Enterprise SaaS Platform/i)).not.toBeInTheDocument();
+      expect(screen.queryByText(/Business & Support Email/i)).not.toBeInTheDocument();
 
       // Confirm breadcrumb navigation is absent across all pages
       expect(screen.queryByRole('navigation', { name: /Breadcrumb/i })).not.toBeInTheDocument();

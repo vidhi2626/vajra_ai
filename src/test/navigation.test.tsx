@@ -92,9 +92,21 @@ describe('Navigation Components Verification', () => {
       expect(screen.getByRole('link', { name: /Privacy Policy/i })).toHaveAttribute('href', '/privacy-policy');
       expect(screen.getByRole('link', { name: /Refund Policy/i })).toHaveAttribute('href', '/refund-policy');
 
-      // Dynamic year
+      // Dynamic year & exact centered copyright text
       const currentYear = new Date().getFullYear().toString();
-      expect(screen.getByText(new RegExp(currentYear))).toBeInTheDocument();
+      expect(screen.getByText(new RegExp(`© ${currentYear} VAJRA AI, Inc\\. All rights reserved\\.`))).toBeInTheDocument();
+
+      // Minimal clickable email & Instagram icons below brand description without support card or status badges
+      const emailIconLink = screen.getByRole('link', { name: /Email VAJRA AI/i });
+      expect(emailIconLink).toHaveAttribute('href', 'mailto:vajra.techworks@gmail.com');
+      const instagramIconLink = screen.getByRole('link', {
+        name: /Visit VAJRA AI on Instagram \(@Vajra\.Techworks\)/i,
+      });
+      expect(instagramIconLink).toHaveAttribute('href', 'https://www.instagram.com/Vajra.Techworks/');
+      expect(screen.queryByText(/Business & Support Email/i)).not.toBeInTheDocument();
+      expect(screen.queryByText(/vajra\.techworks@gmail\.com/i)).not.toBeInTheDocument();
+      expect(screen.queryByText(/All Systems Operational/i)).not.toBeInTheDocument();
+      expect(screen.queryByText(/Enterprise SaaS Platform/i)).not.toBeInTheDocument();
 
       // Confirm Connect With Us and social media links are completely absent
       expect(screen.queryByText(/Connect With Us/i)).not.toBeInTheDocument();

@@ -93,7 +93,9 @@ describe('Phase 5: Complete Responsive Website Optimization Verification', () =>
 
         // Footer must be present across all 11 routes
         expect(container.querySelector('footer')).toBeInTheDocument();
-        expect(screen.getByText(/All Systems Operational/i)).toBeInTheDocument();
+        expect(screen.getByText(/© \d{4} VAJRA AI, Inc\. All rights reserved\./i)).toBeInTheDocument();
+        expect(screen.getByRole('link', { name: /Email VAJRA AI/i })).toHaveAttribute('href', 'mailto:vajra.techworks@gmail.com');
+        expect(screen.queryByText(/All Systems Operational/i)).not.toBeInTheDocument();
       });
     });
   });

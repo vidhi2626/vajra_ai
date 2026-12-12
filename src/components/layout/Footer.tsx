@@ -36,9 +36,9 @@ export const Footer: React.FC = () => {
   return (
     <footer className="w-full bg-gradient-to-b from-brand-offwhite to-white border-t border-brand-border mt-auto">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-10 sm:pt-14 pb-8">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 sm:gap-10 lg:gap-12 pb-8 sm:pb-12 border-b border-brand-border">
-          {/* Brand & Contact Card */}
-          <div className="lg:col-span-5 flex flex-col md:flex-row md:items-center md:justify-between lg:flex-col lg:items-start lg:justify-start gap-5 md:gap-8 lg:gap-5">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 sm:gap-10 lg:gap-12 pb-8 sm:pb-12">
+          {/* Brand Info */}
+          <div className="lg:col-span-5 flex flex-col items-start gap-4">
             <div className="space-y-4 max-w-md">
               <Link
                 to="/"
@@ -55,25 +55,40 @@ export const Footer: React.FC = () => {
               <p className="text-xs sm:text-sm text-brand-grey leading-relaxed">
                 Empowering businesses with AI-powered review collection, smart QR technology, automated Google review acceleration, and reputation intelligence.
               </p>
-            </div>
 
-            <div className="w-full sm:w-auto shrink-0">
-              <a
-                href="mailto:vajra.techworks@gmail.com"
-                className="w-full sm:w-auto inline-flex items-center gap-3 px-4 py-2.5 rounded-2xl bg-white border border-brand-border shadow-subtle hover:border-brand-emerald/40 hover:shadow-card transition-all duration-200 group"
-              >
-                <span className="w-8 h-8 rounded-xl bg-brand-emerald-light text-brand-emerald flex items-center justify-center shrink-0 group-hover:bg-brand-emerald group-hover:text-white transition-colors">
-                  <Mail className="w-4 h-4" />
-                </span>
-                <span className="flex flex-col text-left min-w-0">
-                  <span className="text-[10px] font-bold uppercase tracking-wider text-brand-grey">
-                    Business & Support Email
-                  </span>
-                  <span className="text-xs sm:text-sm font-semibold text-brand-charcoal group-hover:text-brand-emerald transition-colors truncate">
-                    vajra.techworks@gmail.com
-                  </span>
-                </span>
-              </a>
+              <div className="flex items-center gap-4 pt-1">
+                <a
+                  href="mailto:vajra.techworks@gmail.com"
+                  aria-label="Email VAJRA AI"
+                  title="vajra.techworks@gmail.com"
+                  className="inline-flex items-center justify-center text-brand-charcoal hover:text-brand-emerald transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-emerald rounded-md p-0.5"
+                >
+                  <Mail className="w-5 h-5" strokeWidth={1.9} aria-hidden="true" />
+                </a>
+                <a
+                  href="https://www.instagram.com/Vajra.Techworks/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="Visit VAJRA AI on Instagram (@Vajra.Techworks)"
+                  title="@Vajra.Techworks"
+                  className="inline-flex items-center justify-center text-brand-charcoal hover:text-brand-emerald transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-emerald rounded-md p-0.5"
+                >
+                  <svg
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="1.9"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    className="w-5 h-5"
+                    aria-hidden="true"
+                  >
+                    <rect width="20" height="20" x="2" y="2" rx="5" ry="5" />
+                    <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
+                    <line x1="17.5" x2="17.51" y1="6.5" y2="6.5" />
+                  </svg>
+                </a>
+              </div>
             </div>
           </div>
 
@@ -108,20 +123,14 @@ export const Footer: React.FC = () => {
           </div>
         </div>
 
-        {/* Bottom Bar: Copyright & Status */}
-        <div className="pt-6 sm:pt-7 flex flex-col sm:flex-row items-center justify-between gap-3 sm:gap-4 text-xs text-brand-grey text-center sm:text-left">
-          <p className="font-medium text-brand-charcoal/80">
+        {/* Full-Width Horizontal Divider */}
+        <div className="w-full border-t border-brand-border" />
+
+        {/* Bottom Bar: Centered Copyright Only */}
+        <div className="pt-6 sm:pt-7 flex items-center justify-center text-xs text-brand-grey">
+          <p className="font-medium text-brand-charcoal/80 text-center">
             © {CURRENT_YEAR} VAJRA AI, Inc. All rights reserved.
           </p>
-          <div className="flex flex-wrap items-center justify-center gap-3">
-            <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white border border-brand-border shadow-2xs text-xs font-medium text-brand-charcoal">
-              <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
-              All Systems Operational
-            </span>
-            <span className="text-brand-grey/90 font-medium hidden sm:inline">
-              Enterprise SaaS Platform
-            </span>
-          </div>
         </div>
       </div>
     </footer>

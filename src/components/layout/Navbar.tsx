@@ -58,24 +58,24 @@ export const Navbar: React.FC = () => {
         scrolled ? 'shadow-sm' : ''
       }`}
     >
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex items-center justify-between lg:grid lg:grid-cols-[1fr_auto_1fr] lg:items-center h-18 sm:h-20 gap-4">
-          {/* Left: Logo */}
+      <div className="max-w-7xl lg:max-w-none mx-auto px-4 sm:px-6 lg:px-6 xl:px-8">
+        <div className="flex items-center justify-between min-[1366px]:grid min-[1366px]:grid-cols-[1.2fr_auto_0.8fr] min-[1366px]:items-center h-20 sm:h-24 lg:h-[104px] gap-4 lg:gap-8">
+          {/* Left: Logo (Left Corner on Desktop) */}
           <Link
             to="/"
-            className="flex items-center justify-self-start group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-emerald rounded-lg py-1 px-1 -ml-1 shrink-0"
+            className="flex items-center min-[1366px]:justify-self-start group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-emerald rounded-lg py-1.5 px-1 -ml-1 lg:ml-0 lg:pl-0 shrink-0"
             aria-label="VAJRA AI Homepage"
           >
             <img
               src="/assets/images/vajra-logo.png"
               alt="VAJRA AI Logo"
-              className="h-8 sm:h-9 lg:h-10 w-auto object-contain transition-transform duration-200 group-hover:scale-[1.02]"
+              className="h-14 sm:h-16 lg:h-[68px] xl:h-[76px] w-auto object-contain transition-transform duration-200 group-hover:scale-[1.02]"
             />
           </Link>
 
           {/* Center: Desktop Navigation Bar (Exact Center) */}
           <nav
-            className="hidden lg:flex lg:justify-self-center items-center gap-1 p-1.5 rounded-2xl bg-brand-offwhite/90 border border-brand-border/80 shadow-subtle"
+            className="hidden lg:flex min-[1366px]:justify-self-center items-center gap-1 p-1.5 rounded-2xl bg-brand-offwhite/90 border border-brand-border/80 shadow-subtle"
             aria-label="Main Navigation"
           >
             {navItems.map((item) => (
@@ -97,8 +97,8 @@ export const Navbar: React.FC = () => {
           </nav>
 
           {/* Right: Balancing Spacer on Desktop + Mobile Hamburger Toggle */}
-          <div className="flex items-center justify-end lg:justify-self-end">
-            <div className="hidden lg:block" aria-hidden="true" />
+          <div className="flex items-center justify-end lg:hidden xl:flex xl:w-12 min-[1366px]:w-auto min-[1366px]:justify-self-end">
+            <div className="hidden xl:block" aria-hidden="true" />
             <div className="flex lg:hidden items-center">
               <button
                 type="button"
@@ -119,13 +119,13 @@ export const Navbar: React.FC = () => {
         <div className="lg:hidden border-t border-brand-border bg-white animate-fadeIn">
           {/* Backdrop for click outside */}
           <div
-            className="fixed inset-0 top-18 sm:top-20 bg-black/20 backdrop-blur-xs z-40"
+            className="fixed inset-0 top-20 sm:top-24 bg-black/20 backdrop-blur-xs z-40"
             onClick={() => setMobileMenuOpen(false)}
             aria-hidden="true"
           />
 
           {/* Menu Drawer */}
-          <div className="relative z-50 bg-white max-h-[calc(100vh-4.5rem)] sm:max-h-[calc(100vh-5rem)] overflow-y-auto px-4 sm:px-6 pt-4 pb-8 space-y-4 shadow-xl">
+          <div className="relative z-50 bg-white max-h-[calc(100vh-5rem)] sm:max-h-[calc(100vh-6rem)] overflow-y-auto px-4 sm:px-6 pt-4 pb-8 space-y-4 shadow-xl">
             <nav className="grid grid-cols-1 sm:grid-cols-2 gap-1 sm:gap-2" aria-label="Mobile Navigation">
               {navItems.map((item) => (
                 <NavLink
