@@ -3,29 +3,50 @@ import { defineConfig, type Plugin } from 'vite';
 import react from '@vitejs/plugin-react';
 
 function contactApiPlugin(): Plugin {
+  const mountContactMiddleware = (server: {
+    middlewares: {
+      use: (
+        fn: (
+          req: import('http').IncomingMessage & { originalUrl?: string },
+          res: import('http').ServerResponse,
+          next: () => void
+        ) => void
+      ) => void;
+    };
+  }) => {
+    server.middlewares.use(async (req, res, next) => {
+      const rawUrl = req.originalUrl || req.url || '';
+      const url = rawUrl.split('?')[0];
+      if (url === '/api/contact' || url === '/api/contact/') {
+        try {
+          const { handleContactRequest } = await import('./server/contactHandler.js');
+          await handleContactRequest(req, res);
+        } catch (err) {
+          console.error('[Vite Contact Middleware Error]:', err);
+          if (!res.headersSent) {
+            res.statusCode = 500;
+            res.setHeader('Content-Type', 'application/json');
+            res.end(
+              JSON.stringify({
+                success: false,
+                error: "We couldn't send your message right now. Please try again shortly.",
+              })
+            );
+          }
+        }
+        return;
+      }
+      next();
+    });
+  };
+
   return {
     name: 'contact-api-plugin',
     configureServer(server) {
-      server.middlewares.use(async (req, res, next) => {
-        const url = req.url ? req.url.split('?')[0] : '';
-        if (url === '/api/contact' || url === '/api/contact/') {
-          const { handleContactRequest } = await import('./server/contactHandler.js');
-          await handleContactRequest(req, res);
-          return;
-        }
-        next();
-      });
+      mountContactMiddleware(server);
     },
     configurePreviewServer(server) {
-      server.middlewares.use(async (req, res, next) => {
-        const url = req.url ? req.url.split('?')[0] : '';
-        if (url === '/api/contact' || url === '/api/contact/') {
-          const { handleContactRequest } = await import('./server/contactHandler.js');
-          await handleContactRequest(req, res);
-          return;
-        }
-        next();
-      });
+      mountContactMiddleware(server);
     },
   };
 }

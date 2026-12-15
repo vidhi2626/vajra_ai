@@ -1,12 +1,23 @@
 import fs from 'fs';
 import path from 'path';
+import { fileURLToPath } from 'url';
 import nodemailer from 'nodemailer';
 
-// Auto-load .env file if it exists in the workspace
+const __filename = fileURLToPath(import.meta.url);
+const __dirname = path.dirname(__filename);
+
+// Auto-load .env file if it exists in the project root or working directory
 function loadDotenv() {
   try {
-    const envPath = path.resolve(process.cwd(), '.env');
-    if (fs.existsSync(envPath)) {
+    const candidates = Array.from(
+      new Set([
+        path.resolve(__dirname, '..', '.env'),
+        path.resolve(process.cwd(), '.env'),
+      ])
+    );
+
+    for (const envPath of candidates) {
+      if (!fs.existsSync(envPath)) continue;
       const content = fs.readFileSync(envPath, 'utf8');
       for (const line of content.split('\n')) {
         const trimmed = line.trim();
@@ -14,7 +25,9 @@ function loadDotenv() {
           const idx = trimmed.indexOf('=');
           const k = trimmed.substring(0, idx).trim();
           const v = trimmed.substring(idx + 1).trim().replace(/^["']|["']$/g, '');
-          process.env[k] = v;
+          if (!process.env[k]) {
+            process.env[k] = v;
+          }
         }
       }
     }
@@ -265,6 +278,9 @@ export async function handleContactRequest(req, res) {
         host: smtpHost,
         port: smtpPort,
         secure,
+        connectionTimeout: 15000,
+        greetingTimeout: 15000,
+        socketTimeout: 20000,
         auth: {
           user: smtpUser,
           pass: smtpPass,
@@ -276,16 +292,30 @@ export async function handleContactRequest(req, res) {
         transportOptions.requireTLS = true;
       }
 
-      const transporter = nodemailer.createTransport(transportOptions);
-
-      const info = await transporter.sendMail({
+      const mailPayload = {
         from: `"VAJRA AI Website" <${fromEmail}>`,
         to: recipientEmail,
         replyTo: email,
         subject: `[VAJRA AI Website Inquiry] ${subject} - ${fullName}`,
         text: formatPlainTextEmail({ fullName, email, phone, subject, message, submissionTime, clientIp }),
         html: formatHtmlEmail({ fullName, email, phone, subject, message, submissionTime }),
-      });
+      };
+
+      let info;
+      for (let attempt = 1; attempt <= 2; attempt += 1) {
+        const transporter = nodemailer.createTransport(transportOptions);
+        try {
+          info = await transporter.sendMail(mailPayload);
+          break;
+        } catch (sendErr) {
+          const msg = sendErr instanceof Error ? sendErr.message : '';
+          const code = sendErr && typeof sendErr === 'object' ? sendErr.code : '';
+          const isAuthErr = msg.includes('535') || msg.includes('BadCredentials') || code === 'EAUTH';
+          if (attempt === 2 || isAuthErr) {
+            throw sendErr;
+          }
+        }
+      }
 
       console.log(`[Contact Handler] Email notification successfully dispatched to ${recipientEmail}. MessageId: ${info.messageId}`);
     } else if (allowDevTest) {
