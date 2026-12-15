@@ -200,6 +200,16 @@ export async function handleContactRequest(req, res) {
   );
 
   if (!isConfigured) {
+    if (process.env.NODE_ENV === 'production') {
+      console.error('[Contact Handler Configuration Error]: No email provider credentials (SMTP_PASS, RESEND_API_KEY, or SENDGRID_API_KEY) configured in production.');
+      sendJson(res, 500, {
+        success: false,
+        code: 'EMAIL_NOT_CONFIGURED',
+        error: "We couldn't send your message right now. Please try again shortly.",
+      });
+      return;
+    }
+
     console.log('\n========================================');
     console.log('📨 [LOCAL DEV INQUIRY RECEIVED]');
     console.log(`👤 From:    ${fullName} (${email})`);

@@ -1,0 +1,26 @@
+[Unit]
+Description=VAJRA AI Contact Form Backend (Node.js)
+After=network.target
+
+[Service]
+Type=simple
+User=ubuntu
+Group=ubuntu
+WorkingDirectory=/home/ubuntu/apps/vajra_ai
+Environment=NODE_ENV=production
+Environment=HOST=127.0.0.1
+Environment=PORT=3001
+EnvironmentFile=/etc/vajra-ai/contact.env
+ExecStart=/usr/bin/node /home/ubuntu/apps/vajra_ai/server/index.js
+Restart=always
+RestartSec=5
+StandardOutput=journal
+StandardError=journal
+SyslogIdentifier=vajra-contact
+
+# Basic hardening
+NoNewPrivileges=true
+PrivateTmp=true
+
+[Install]
+WantedBy=multi-user.target
