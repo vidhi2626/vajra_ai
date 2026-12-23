@@ -58,6 +58,13 @@ export default defineConfig({
     host: '0.0.0.0',
     port: 5174,
     cors: true,
+    proxy: {
+      '/api/billing': {
+        target: process.env.VITE_BILLING_PROXY_TARGET || 'https://vajra-tech.in',
+        changeOrigin: true,
+        secure: false,
+      },
+    },
   },
   preview: {
     host: '0.0.0.0',

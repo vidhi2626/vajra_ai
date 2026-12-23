@@ -1,24 +1,102 @@
-import React from 'react';
-import { Check, ArrowRight, QrCode } from 'lucide-react';
+import React, { useEffect, useState } from 'react';
+import { Check, ArrowRight, QrCode, RefreshCw } from 'lucide-react';
 import { Button } from '../common/Button';
 import { PRICING_PLANS, type PricingPlan } from '../../data/pricingData';
+import {
+  fetchRazorpayConfig,
+  type RazorpayPublicConfig,
+} from '../../services/razorpayCheckoutApi';
+import {
+  PENDING_CHECKOUT_STORAGE_KEY,
+  RazorpayCheckoutModal,
+  type PendingCheckoutRecovery,
+} from './RazorpayCheckoutModal';
 
 interface PricingCardsProps {
   plans?: PricingPlan[];
 }
 
 export const PricingCards: React.FC<PricingCardsProps> = ({ plans = PRICING_PLANS }) => {
+  const [rzpConfig, setRzpConfig] = useState<RazorpayPublicConfig | null>(null);
+  const [selectedPlan, setSelectedPlan] = useState<PricingPlan | null>(null);
+  const [modalOpen, setModalOpen] = useState(false);
+  const [pendingRecovery, setPendingRecovery] = useState<PendingCheckoutRecovery | null>(() => {
+    try {
+      const raw = sessionStorage.getItem(PENDING_CHECKOUT_STORAGE_KEY);
+      if (raw) {
+        const parsed = JSON.parse(raw) as PendingCheckoutRecovery;
+        if (parsed?.order_id && parsed?.checkout_token) {
+          return parsed;
+        }
+      }
+    } catch {
+      // ignore storage parse error
+    }
+    return null;
+  });
+
+  useEffect(() => {
+    let active = true;
+    fetchRazorpayConfig()
+      .then((cfg) => {
+        if (active) setRzpConfig(cfg);
+      })
+      .catch(() => {
+        if (active) setRzpConfig(null);
+      });
+    return () => {
+      active = false;
+    };
+  }, []);
+
+  const checkoutEnabled = Boolean(rzpConfig?.enabled);
+
+  const openCheckoutForPlan = (plan: PricingPlan) => {
+    setSelectedPlan(plan);
+    setModalOpen(true);
+  };
+
+  const openRecoveryModal = () => {
+    if (!pendingRecovery) return;
+    const matched = plans.find((p) => p.id === pendingRecovery.plan_code) || plans[0] || null;
+    setSelectedPlan(matched);
+    setModalOpen(true);
+  };
+
   return (
-    <div className="mt-10 sm:mt-12 grid grid-cols-1 md:grid-cols-3 gap-8 items-stretch">
-      {plans.map((plan) => (
-        <div
-          key={plan.id}
-          className={`pricing-card-interactive rounded-3xl p-6 sm:p-8 flex flex-col relative ${
-            plan.recommended
-              ? 'bg-white border-2 border-brand-emerald shadow-popular-base ring-1 ring-brand-emerald/20 hover:shadow-card-emboss-popular hover:border-brand-emerald hover:ring-2 hover:ring-brand-emerald/30 z-10'
-              : 'bg-white border border-brand-border shadow-subtle hover:border-brand-emerald/40 hover:shadow-card-emboss z-0'
-          }`}
-        >
+    <>
+      {pendingRecovery && checkoutEnabled && (
+        <div className="mt-8 rounded-2xl bg-amber-50 border border-amber-200 px-4 py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div className="text-xs text-amber-900">
+            <strong>Pending Checkout Found:</strong> Order <code>{pendingRecovery.order_id}</code>{' '}
+            for <strong>{pendingRecovery.business_name}</strong>. Check status before creating a
+            new order.
+          </div>
+          <button
+            type="button"
+            onClick={openRecoveryModal}
+            className="inline-flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-xl bg-amber-900 text-white text-xs font-bold hover:bg-amber-800 whitespace-nowrap"
+          >
+            <RefreshCw className="w-3.5 h-3.5" />
+            Check Payment Status
+          </button>
+        </div>
+      )}
+      <div className="mt-10 sm:mt-12 grid grid-cols-1 md:grid-cols-3 gap-8 items-stretch">
+        {plans.map((plan) => {
+          const backendPlan = rzpConfig?.plans?.[plan.id];
+          const displayPrice = backendPlan
+            ? `₹${backendPlan.price_inr.toLocaleString('en-IN')}`
+            : plan.price;
+          return (
+            <div
+              key={plan.id}
+              className={`pricing-card-interactive rounded-3xl p-6 sm:p-8 flex flex-col relative ${
+                plan.recommended
+                  ? 'bg-white border-2 border-brand-emerald shadow-popular-base ring-1 ring-brand-emerald/20 hover:shadow-card-emboss-popular hover:border-brand-emerald hover:ring-2 hover:ring-brand-emerald/30 z-10'
+                  : 'bg-white border border-brand-border shadow-subtle hover:border-brand-emerald/40 hover:shadow-card-emboss z-0'
+              }`}
+            >
           {plan.recommended && (
             <div className="absolute -top-3.5 left-1/2 -translate-x-1/2 px-3.5 py-1 bg-brand-emerald text-white text-[11px] font-bold rounded-full uppercase tracking-wider shadow-sm whitespace-nowrap">
               {plan.badge}
@@ -38,7 +116,7 @@ export const PricingCards: React.FC<PricingCardsProps> = ({ plans = PRICING_PLAN
             <p className="text-xs text-brand-grey min-h-[36px] leading-relaxed">{plan.description}</p>
             <div className="mt-4 flex items-baseline gap-1">
               <span className="text-3xl sm:text-4xl font-extrabold text-brand-charcoal">
-                {plan.price}
+                {displayPrice}
               </span>
               <span className="text-sm text-brand-grey font-semibold">{plan.period}</span>
             </div>
@@ -100,18 +178,43 @@ export const PricingCards: React.FC<PricingCardsProps> = ({ plans = PRICING_PLAN
 
           {/* Action CTA */}
           <div className="pt-4 mt-auto">
-            <Button
-              to="/contact-us"
-              variant={plan.buttonVariant}
-              size="md"
-              fullWidth
-              iconRight={<ArrowRight className="w-4 h-4" />}
-            >
-              {plan.buttonText}
-            </Button>
+            {checkoutEnabled ? (
+              <Button
+                type="button"
+                onClick={() => openCheckoutForPlan(plan)}
+                variant={plan.buttonVariant}
+                size="md"
+                fullWidth
+                iconRight={<ArrowRight className="w-4 h-4" />}
+              >
+                {plan.buttonText}
+              </Button>
+            ) : (
+              <Button
+                to="/contact-us"
+                variant={plan.buttonVariant}
+                size="md"
+                fullWidth
+                iconRight={<ArrowRight className="w-4 h-4" />}
+              >
+                {plan.buttonText}
+              </Button>
+            )}
           </div>
         </div>
-      ))}
-    </div>
+          );
+        })}
+      </div>
+      <RazorpayCheckoutModal
+        key={`${selectedPlan?.id || 'none'}-${modalOpen ? 'open' : 'closed'}`}
+        isOpen={modalOpen}
+        onClose={() => setModalOpen(false)}
+        plan={selectedPlan}
+        backendPlan={selectedPlan ? rzpConfig?.plans?.[selectedPlan.id] : undefined}
+        config={rzpConfig}
+        initialRecovery={pendingRecovery}
+        onRecoveryCleared={() => setPendingRecovery(null)}
+      />
+    </>
   );
 };
