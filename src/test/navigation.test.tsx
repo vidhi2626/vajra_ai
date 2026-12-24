@@ -94,7 +94,7 @@ describe('Navigation Components Verification', () => {
 
       // Dynamic year & exact centered copyright text
       const currentYear = new Date().getFullYear().toString();
-      expect(screen.getByText(new RegExp(`© ${currentYear} VAJRA AI, Inc\\. All rights reserved\\.`))).toBeInTheDocument();
+      expect(screen.getByText(new RegExp(`© ${currentYear} VAJRA Techworks\\. All rights reserved\\. VAJRA AI is a product of VAJRA Techworks\\.`))).toBeInTheDocument();
 
       // Minimal clickable email & Instagram icons below brand description without support card or status badges
       const emailIconLink = screen.getByRole('link', { name: /Email VAJRA AI/i });
@@ -104,7 +104,8 @@ describe('Navigation Components Verification', () => {
       });
       expect(instagramIconLink).toHaveAttribute('href', 'https://www.instagram.com/Vajra.Techworks/');
       expect(screen.queryByText(/Business & Support Email/i)).not.toBeInTheDocument();
-      expect(screen.queryByText(/vajra\.techworks@gmail\.com/i)).not.toBeInTheDocument();
+      expect(screen.getByText(/vajra\.techworks@gmail\.com/i)).toBeInTheDocument();
+      expect(screen.getAllByText(/Rajkot, Gujarat – 360002, India/i).length).toBeGreaterThanOrEqual(1);
       expect(screen.queryByText(/All Systems Operational/i)).not.toBeInTheDocument();
       expect(screen.queryByText(/Enterprise SaaS Platform/i)).not.toBeInTheDocument();
 

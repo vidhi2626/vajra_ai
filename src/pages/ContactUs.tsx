@@ -12,6 +12,8 @@ import {
   AlertCircle,
   HelpCircle,
   Building,
+  MapPin,
+  ShieldCheck,
   Copy,
   Check,
 } from 'lucide-react';
@@ -168,8 +170,9 @@ export const ContactUs: React.FC = () => {
         structuredData={{
           '@context': 'https://schema.org',
           '@type': 'ContactPage',
-          name: 'Contact VAJRA AI',
-          description: 'Contact form and inquiry channels for VAJRA AI enterprise sales and support.',
+          name: 'Contact VAJRA Techworks (VAJRA AI)',
+          url: 'https://vajra-tech.in/contact-us',
+          description: 'Contact form and customer support channels for VAJRA AI by VAJRA Techworks.',
         }}
       />
       <PageContainer paddingY="md">
@@ -190,16 +193,37 @@ export const ContactUs: React.FC = () => {
                 <span>Business Inquiries & Support</span>
               </h3>
               <p className="text-xs text-brand-grey leading-relaxed">
-                Whether you operate a single boutique location or a national hospitality franchise, our team provides consultation on physical QR placement, AI review workflows, and platform onboarding.
+                <strong className="text-brand-charcoal">VAJRA AI</strong> is a B2B SaaS platform operated by <strong className="text-brand-charcoal">VAJRA Techworks</strong>. Whether you operate a single boutique location or a multi-branch business, our team assists with onboarding, AI review workflows, digital business cards, and QR/NFC engagement.
               </p>
 
               <div className="space-y-4 pt-2">
                 <div className="flex items-start gap-3 text-xs">
                   <div className="w-8 h-8 rounded-lg bg-white border border-brand-border flex items-center justify-center shrink-0 text-brand-emerald">
+                    <Building className="w-4 h-4" />
+                  </div>
+                  <div>
+                    <span className="font-bold text-brand-charcoal block">Business &amp; Support Team</span>
+                    <span className="text-brand-grey block">VAJRA Techworks (Product: VAJRA AI)</span>
+                    <span className="text-brand-grey">VAJRA Techworks Customer Support Team</span>
+                  </div>
+                </div>
+
+                <div className="flex items-start gap-3 text-xs">
+                  <div className="w-8 h-8 rounded-lg bg-white border border-brand-border flex items-center justify-center shrink-0 text-brand-emerald">
+                    <MapPin className="w-4 h-4" />
+                  </div>
+                  <div>
+                    <span className="font-bold text-brand-charcoal block">Business Location</span>
+                    <span className="text-brand-grey">Rajkot, Gujarat – 360002, India</span>
+                  </div>
+                </div>
+
+                <div className="flex items-start gap-3 text-xs">
+                  <div className="w-8 h-8 rounded-lg bg-white border border-brand-border flex items-center justify-center shrink-0 text-brand-emerald">
                     <Mail className="w-4 h-4" />
                   </div>
                   <div>
-                    <span className="font-bold text-brand-charcoal block">Email</span>
+                    <span className="font-bold text-brand-charcoal block">Customer Support Email</span>
                     <a href="mailto:vajra.techworks@gmail.com" className="text-brand-emerald hover:underline font-medium">
                       vajra.techworks@gmail.com
                     </a>
@@ -211,8 +235,24 @@ export const ContactUs: React.FC = () => {
                     <Clock className="w-4 h-4" />
                   </div>
                   <div>
-                    <span className="font-bold text-brand-charcoal block">Operating Hours</span>
-                    <span className="text-brand-grey">Monday - Saturday: 9 AM - 6 PM IST</span>
+                    <span className="font-bold text-brand-charcoal block">Support Operating Hours</span>
+                    <span className="text-brand-grey">Monday – Saturday, 9:00 AM – 6:00 PM IST</span>
+                  </div>
+                </div>
+
+                <div className="flex items-start gap-3 text-xs">
+                  <div className="w-8 h-8 rounded-lg bg-white border border-brand-border flex items-center justify-center shrink-0 text-brand-emerald">
+                    <ShieldCheck className="w-4 h-4" />
+                  </div>
+                  <div>
+                    <span className="font-bold text-brand-charcoal block">Customer Grievance Assistance</span>
+                    <span className="text-brand-grey block">
+                      Handled by VAJRA Techworks Customer Support Team via{' '}
+                      <a href="mailto:vajra.techworks@gmail.com" className="text-brand-emerald hover:underline font-medium">
+                        vajra.techworks@gmail.com
+                      </a>
+                      .
+                    </span>
                   </div>
                 </div>
               </div>
