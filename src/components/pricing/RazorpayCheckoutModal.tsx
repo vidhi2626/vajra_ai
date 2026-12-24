@@ -41,6 +41,7 @@ interface RazorpayCheckoutModalProps {
   plan: PricingPlan | null;
   backendPlan?: RazorpayPlanConfig;
   config: RazorpayPublicConfig | null;
+  privateGrantToken?: string;
   initialRecovery?: PendingCheckoutRecovery | null;
   onRecoveryCleared?: () => void;
 }
@@ -100,15 +101,20 @@ export const RazorpayCheckoutModal: React.FC<RazorpayCheckoutModalProps> = ({
   plan,
   backendPlan,
   config,
+  privateGrantToken,
   initialRecovery,
   onRecoveryCleared,
 }) => {
   const [businessName, setBusinessName] = useState(initialRecovery?.business_name || '');
-  const [requestedSlug, setRequestedSlug] = useState(initialRecovery?.requested_slug || '');
-  const [slugEdited, setSlugEdited] = useState(Boolean(initialRecovery?.requested_slug));
+  const [requestedSlug, setRequestedSlug] = useState(
+    initialRecovery?.requested_slug || config?.private_grant?.allowed_slug || ''
+  );
+  const [slugEdited, setSlugEdited] = useState(
+    Boolean(initialRecovery?.requested_slug || config?.private_grant?.allowed_slug)
+  );
   const [category, setCategory] = useState('Restaurant & Cafe');
   const [ownerName, setOwnerName] = useState('');
-  const [ownerEmail, setOwnerEmail] = useState('');
+  const [ownerEmail, setOwnerEmail] = useState(config?.private_grant?.allowed_email || '');
 
   const [otpSent, setOtpSent] = useState(false);
   const [otpCode, setOtpCode] = useState('');
@@ -215,7 +221,7 @@ export const RazorpayCheckoutModal: React.FC<RazorpayCheckoutModalProps> = ({
     setInfoMsg('');
     setBusyAction('otp_send');
     try {
-      await requestCheckoutEmailOtp(cleanEmail);
+      await requestCheckoutEmailOtp(cleanEmail, privateGrantToken);
       setOtpSent(true);
       setInfoMsg(`Verification code sent to ${cleanEmail}. Enter the 6-digit code below.`);
     } catch (err) {
@@ -236,7 +242,7 @@ export const RazorpayCheckoutModal: React.FC<RazorpayCheckoutModalProps> = ({
     setInfoMsg('');
     setBusyAction('otp_verify');
     try {
-      const res = await verifyCheckoutEmailOtp(cleanEmail, cleanOtp);
+      const res = await verifyCheckoutEmailOtp(cleanEmail, cleanOtp, privateGrantToken);
       setVerificationToken(res.onboarding_verification_token);
       setVerifiedEmail(res.email);
       setInfoMsg('Email verified. You can now proceed to secure Razorpay payment.');
@@ -400,17 +406,20 @@ export const RazorpayCheckoutModal: React.FC<RazorpayCheckoutModalProps> = ({
         idempotencySignatureRef.current = paramSig;
       }
 
-      const order = await createRazorpayOrder({
-        plan_code: effectivePlanCode,
-        billing_cycle: '12_months',
-        owner_email: verifiedEmail,
-        owner_name: ownerName.trim() || businessName.trim(),
-        business_name: businessName.trim(),
-        requested_slug: cleanSlug,
-        category,
-        idempotency_key: idempotencyKeyRef.current,
-        onboarding_verification_token: verificationToken,
-      });
+      const order = await createRazorpayOrder(
+        {
+          plan_code: effectivePlanCode,
+          billing_cycle: '12_months',
+          owner_email: verifiedEmail,
+          owner_name: ownerName.trim() || businessName.trim(),
+          business_name: businessName.trim(),
+          requested_slug: cleanSlug,
+          category,
+          idempotency_key: idempotencyKeyRef.current,
+          onboarding_verification_token: verificationToken,
+        },
+        privateGrantToken
+      );
 
       const token = order.checkout_token || checkoutToken;
       if (!token) {

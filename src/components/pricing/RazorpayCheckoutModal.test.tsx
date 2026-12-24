@@ -351,4 +351,65 @@ describe('PricingCards & RazorpayCheckoutModal', () => {
     fireEvent.click(screen.getByRole('button', { name: /Pay ₹999 with Razorpay/i }));
     expect(await screen.findByText(/already registered/i)).toBeInTheDocument();
   });
+
+  it('unlocks controlled private checkout in memory only when an operator supplies a valid grant token', async () => {
+    vi.mocked(api.fetchRazorpayConfig).mockImplementation(
+      async (token?: string): Promise<api.RazorpayPublicConfig> => {
+      if (token === 'ephemeral-grant-tok') {
+        return {
+          enabled: true,
+          mode: 'live',
+          key_id: 'rzp_live_canary',
+          currency: 'INR',
+          supported_billing_cycles: ['12_months'],
+          plans: {
+            starter: {
+              code: 'starter',
+              name: 'Starter Plan',
+              price_inr: 999,
+              amount_paise: 99900,
+              currency: 'INR',
+              billing_cycle: '12_months',
+              entitlements: ['review_manager'],
+            },
+          },
+          private_grant: {
+            grant_id: 'grant_123',
+            allowed_email: 'ops@vajra-tech.in',
+            allowed_slug: 'canary-biz',
+            allowed_plan_code: 'starter',
+            allowed_billing_cycle: '12_months',
+            expires_at: 9999999999,
+          },
+        };
+      }
+      return {
+        enabled: false,
+        mode: 'live',
+        key_id: '',
+        currency: 'INR',
+        supported_billing_cycles: ['12_months'],
+        plans: {},
+      };
+    });
+
+    render(
+      <MemoryRouter>
+        <PricingCards />
+      </MemoryRouter>
+    );
+
+    const operatorBtn = await screen.findByRole('button', { name: /Operator Private Test/i });
+    fireEvent.click(operatorBtn);
+    const grantInput = await screen.findByPlaceholderText(/Paste short-lived private grant token/i);
+    fireEvent.change(grantInput, {
+      target: { value: 'ephemeral-grant-tok' },
+    });
+    fireEvent.click(screen.getByRole('button', { name: /Unlock Private Checkout/i }));
+
+    const starterBtn = await screen.findByRole('button', { name: /Get Started with Starter/i });
+    expect(starterBtn.tagName).toBe('BUTTON');
+    expect(sessionStorage.getItem('vajra_pending_rzp_checkout')).toBeNull();
+    expect(localStorage.length).toBe(0);
+  });
 });
