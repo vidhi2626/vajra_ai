@@ -21,18 +21,18 @@ export const Home: React.FC = () => {
           "@graph": [
             {
               "@type": "Organization",
-              "@id": "https://vajra.ai/#organization",
-              "name": "VAJRA AI",
-              "url": "https://vajra.ai",
-              "logo": "https://vajra.ai/assets/images/vajra-logo.png",
-              "description": "Intelligent review collection, smart tabletop QR stands, and AI review assistance platform."
+              "@id": "https://vajra-tech.in/#organization",
+              "name": "VAJRA Techworks",
+              "url": "https://vajra-tech.in",
+              "logo": "https://vajra-tech.in/assets/images/vajra-logo.png",
+              "description": "B2B SaaS platform for AI-powered customer feedback management, review analytics, digital business cards, and QR/NFC customer engagement."
             },
             {
               "@type": "WebSite",
-              "@id": "https://vajra.ai/#website",
-              "url": "https://vajra.ai",
+              "@id": "https://vajra-tech.in/#website",
+              "url": "https://vajra-tech.in",
               "name": "VAJRA AI",
-              "publisher": { "@id": "https://vajra.ai/#organization" }
+              "publisher": { "@id": "https://vajra-tech.in/#organization" }
             },
             {
               "@type": "SoftwareApplication",

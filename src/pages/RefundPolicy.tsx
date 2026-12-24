@@ -29,7 +29,7 @@ export const RefundPolicy: React.FC = () => {
         <div className="mt-8 p-4 rounded-xl bg-brand-offwhite border border-brand-border text-xs text-brand-charcoal flex items-start gap-3">
           <RefreshCcw className="w-5 h-5 text-brand-emerald shrink-0 mt-0.5" />
           <div className="leading-relaxed">
-            <strong className="block font-bold mb-0.5">[Note: Operational Billing Policy Placeholders]</strong>
+            <strong className="block font-bold mb-0.5">Standard Billing &amp; Refund Guidelines</strong>
             The guidelines below outline standard procedures for SaaS subscriptions, free trial periods, and physical hardware standee orders. Specific terms in signed enterprise agreements supersede standard terms.
           </div>
         </div>
@@ -49,10 +49,10 @@ export const RefundPolicy: React.FC = () => {
                 <strong>Free Trial Window:</strong> Our 14-day free trial tier incurs no charges. If you decide not to continue, cancel anytime before the trial concludes with zero cost.
               </li>
               <li>
-                <strong>Monthly SaaS Subscriptions:</strong> Refund requests for monthly recurring subscriptions submitted within [first 7 days of initial subscription] are eligible for a full refund if technical issues prevented platform usage.
+                <strong>Annual SaaS Subscriptions:</strong> Refund requests for annual (12-month) SaaS subscriptions (Starter, Growth, or Business Pro) submitted within the first 7 days of initial activation are eligible for a full refund if technical issues prevented platform usage and remain unresolved by our support team.
               </li>
               <li>
-                <strong>Half-Yearly Plans:</strong> If requested within [first 14 days of billing], unused months may be refunded on a pro-rata basis minus any physical hardware fulfillment costs incurred.
+                <strong>Custom Onboarding &amp; Add-On Services:</strong> If requested within 14 days of billing, eligible unused service periods may be reviewed on a pro-rata basis minus any physical QR/NFC standee or sticker fulfillment costs already incurred.
               </li>
               <li>
                 <strong>Physical Standees & Stickers:</strong> Custom-printed physical materials (acrylic, PVC, or custom stickers) that have entered production or shipped are non-refundable unless damaged or defective upon arrival.
@@ -91,7 +91,7 @@ export const RefundPolicy: React.FC = () => {
               <span className="text-brand-emerald">4.</span> Billing Discrepancies & Payment Disputes
             </h3>
             <p className="text-brand-grey text-xs sm:text-sm">
-              If you notice an unexpected charge or duplicate invoice, please contact our billing support desk directly before initiating a bank chargeback. We resolve verified billing errors within [2 business days] via immediate credit or direct reversal.
+              If you notice an unexpected charge or duplicate invoice, please contact our billing support desk directly before initiating a bank chargeback. We review and resolve verified billing errors within 2 business days via immediate credit or direct reversal.
             </p>
           </section>
 
@@ -101,7 +101,7 @@ export const RefundPolicy: React.FC = () => {
               <span className="text-brand-emerald">5.</span> Refund Processing Timelines
             </h3>
             <p className="text-brand-grey text-xs sm:text-sm">
-              Approved refunds are processed immediately by our billing department and credited back to the original method of payment. Financial institutions typically take [5 to 10 business days] to reflect the credit on your bank or credit card statement.
+              Approved refunds are processed immediately by our billing desk and credited back to the original method of payment. Financial institutions typically take 5 to 10 business days to reflect the credit on your bank or card statement.
             </p>
           </section>
 
@@ -111,9 +111,10 @@ export const RefundPolicy: React.FC = () => {
               <span className="text-brand-emerald">6.</span> Billing Desk Contact
             </h3>
             <div className="p-4 rounded-xl bg-brand-offwhite text-xs text-brand-charcoal space-y-1">
-              <div><strong>VAJRA AI, Inc. — Billing Operations Desk</strong></div>
+              <div><strong>VAJRA Techworks — VAJRA Techworks Customer Support Team</strong></div>
+              <div>Location: Rajkot, Gujarat – 360002, India</div>
               <div>Email: <a href="mailto:vajra.techworks@gmail.com" className="text-brand-emerald underline font-medium">vajra.techworks@gmail.com</a></div>
-              <div>Operating Hours: Monday - Saturday: 9 AM - 6 PM IST</div>
+              <div>Operating Hours: Monday – Saturday, 9:00 AM – 6:00 PM IST</div>
             </div>
           </section>
 

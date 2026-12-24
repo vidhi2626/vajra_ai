@@ -3,4 +3,4 @@ User-agent: *
 Allow: /
 Disallow: /api/
 
-Sitemap: https://vajra.ai/sitemap.xml
+Sitemap: https://vajra-tech.in/sitemap.xml

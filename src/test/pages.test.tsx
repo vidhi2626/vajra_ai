@@ -186,7 +186,9 @@ describe('Phase 3: All Individual Website Pages Verification', () => {
 
       // Check Business Inquiries & Support details
       expect(screen.getAllByText('vajra.techworks@gmail.com').length).toBeGreaterThanOrEqual(1);
-      expect(screen.getByText(/Monday - Saturday: 9 AM - 6 PM IST/i)).toBeInTheDocument();
+      expect(screen.getByText(/Monday – Saturday, 9:00 AM – 6:00 PM IST/i)).toBeInTheDocument();
+      expect(screen.getByText(/Rajkot, Gujarat – 360002, India/i)).toBeInTheDocument();
+      expect(screen.getAllByText(/VAJRA Techworks Customer Support Team/i).length).toBeGreaterThanOrEqual(1);
       expect(screen.queryByText(/Direct Phone Line/i)).not.toBeInTheDocument();
       expect(screen.queryByText(/Global Headquarters/i)).not.toBeInTheDocument();
 
@@ -248,7 +250,7 @@ describe('Phase 3: All Individual Website Pages Verification', () => {
         </MemoryRouter>
       );
       expect(screen.getByRole('heading', { name: /Terms and Conditions of Service/i })).toBeInTheDocument();
-      expect(screen.getByText(/\[Notice: Marked for Formal Legal Counsel Review\]/i)).toBeInTheDocument();
+      expect(screen.getByText(/Service Terms & Scope/i)).toBeInTheDocument();
     });
 
     it('renders Privacy Policy with encryption and user rights', () => {

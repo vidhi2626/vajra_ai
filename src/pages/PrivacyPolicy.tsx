@@ -140,8 +140,10 @@ export const PrivacyPolicy: React.FC = () => {
               If you have any questions, data requests, or privacy concerns, please contact our privacy compliance desk:
             </p>
             <div className="p-4 rounded-xl bg-brand-offwhite text-xs text-brand-charcoal space-y-1">
-              <div><strong>VAJRA AI, Inc. — Privacy & Data Protection Desk</strong></div>
+              <div><strong>VAJRA Techworks — VAJRA Techworks Customer Support Team</strong></div>
+              <div>Location: Rajkot, Gujarat – 360002, India</div>
               <div>Email: <a href="mailto:vajra.techworks@gmail.com" className="text-brand-emerald underline font-medium">vajra.techworks@gmail.com</a></div>
+              <div>Operating Hours: Monday – Saturday, 9:00 AM – 6:00 PM IST</div>
             </div>
           </section>
 

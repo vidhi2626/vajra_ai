@@ -11,7 +11,7 @@ export interface SEOProps {
   noindex?: boolean;
 }
 
-const BASE_URL = 'https://vajra.ai';
+const BASE_URL = 'https://vajra-tech.in';
 const DEFAULT_IMAGE = `${BASE_URL}/assets/images/demo-poster.svg`;
 
 export const SEO: React.FC<SEOProps> = ({

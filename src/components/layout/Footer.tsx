@@ -53,7 +53,7 @@ export const Footer: React.FC = () => {
               </Link>
 
               <p className="text-xs sm:text-sm text-brand-grey leading-relaxed">
-                Empowering businesses with AI-powered review collection, smart QR technology, automated Google review acceleration, and reputation intelligence.
+                Empowering businesses with AI-powered review collection, smart QR technology, automated Google review acceleration, and reputation intelligence. Operated by <strong className="text-brand-charcoal font-semibold">VAJRA Techworks</strong>, Rajkot, Gujarat – 360002, India.
               </p>
 
               <div className="flex items-center gap-4 pt-1">
@@ -126,10 +126,16 @@ export const Footer: React.FC = () => {
         {/* Full-Width Horizontal Divider */}
         <div className="w-full border-t border-brand-border" />
 
-        {/* Bottom Bar: Centered Copyright Only */}
-        <div className="pt-6 sm:pt-7 flex items-center justify-center text-xs text-brand-grey">
-          <p className="font-medium text-brand-charcoal/80 text-center">
-            © {CURRENT_YEAR} VAJRA AI, Inc. All rights reserved.
+        {/* Bottom Bar: Copyright & Brand Disclosure */}
+        <div className="pt-6 sm:pt-7 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-brand-grey">
+          <p className="font-medium text-brand-charcoal/80 text-center sm:text-left">
+            © {CURRENT_YEAR} VAJRA Techworks. All rights reserved. VAJRA AI is a product of VAJRA Techworks.
+          </p>
+          <p className="text-brand-grey text-center sm:text-right">
+            Rajkot, Gujarat – 360002, India •{' '}
+            <a href="mailto:vajra.techworks@gmail.com" className="text-brand-emerald hover:underline font-medium">
+              vajra.techworks@gmail.com
+            </a>
           </p>
         </div>
       </div>

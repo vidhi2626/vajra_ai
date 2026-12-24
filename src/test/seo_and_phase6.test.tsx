@@ -42,7 +42,7 @@ describe('Phase 6: SEO & Interactions Suite', () => {
       expect(descMeta?.getAttribute('content')).toBe('Detailed test description for search engines');
 
       const canonical = document.querySelector('link[rel="canonical"]');
-      expect(canonical?.getAttribute('href')).toBe('https://vajra.ai/test-route');
+      expect(canonical?.getAttribute('href')).toBe('https://vajra-tech.in/test-route');
 
       const robots = document.querySelector('meta[name="robots"]');
       expect(robots?.getAttribute('content')).toBe('index, follow');

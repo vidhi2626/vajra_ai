@@ -29,7 +29,7 @@ export const TermsAndConditions: React.FC = () => {
         <div className="mt-8 p-4 rounded-xl bg-amber-50 border border-amber-200 text-xs text-amber-900 flex items-start gap-3">
           <ShieldAlert className="w-5 h-5 text-amber-600 shrink-0 mt-0.5" />
           <div>
-            <strong className="block font-bold mb-0.5">[Notice: Marked for Formal Legal Counsel Review]</strong>
+            <strong className="block font-bold mb-0.5">Service Terms &amp; Scope</strong>
             The terms outlined herein represent operational terms for the VAJRA AI software platform. Specific master service agreements (MSAs) and enterprise service level agreements (SLAs) take precedence over general web terms.
           </div>
         </div>
@@ -42,7 +42,7 @@ export const TermsAndConditions: React.FC = () => {
               <span className="text-brand-emerald">1.</span> Introduction
             </h3>
             <p className="text-brand-grey text-xs sm:text-sm">
-              These Terms and Conditions (&ldquo;Terms&rdquo;) govern the relationship between VAJRA AI, Inc. (&ldquo;VAJRA AI&rdquo;, &ldquo;we&rdquo;, &ldquo;our&rdquo;, or &ldquo;us&rdquo;) and any individual, merchant, or corporate subscriber (&ldquo;Customer&rdquo;, &ldquo;User&rdquo;, or &ldquo;you&rdquo;) who accesses our web platform, hardware standees, AI review drafting APIs, or related reputation services (collectively, the &ldquo;Service&rdquo;).
+              These Terms and Conditions (&ldquo;Terms&rdquo;) govern the relationship between VAJRA Techworks (&ldquo;VAJRA Techworks&rdquo;, &ldquo;VAJRA AI&rdquo;, &ldquo;we&rdquo;, &ldquo;our&rdquo;, or &ldquo;us&rdquo;) and any individual, merchant, or business subscriber (&ldquo;Customer&rdquo;, &ldquo;User&rdquo;, or &ldquo;you&rdquo;) who accesses our web platform, digital business cards, QR/NFC engagement tools, AI review drafting APIs, or related services (collectively, the &ldquo;Service&rdquo;).
             </p>
           </section>
 
@@ -87,7 +87,7 @@ export const TermsAndConditions: React.FC = () => {
               <span className="text-brand-emerald">5.</span> Payments, Subscriptions & Renewals
             </h3>
             <p className="text-brand-grey text-xs sm:text-sm">
-              Subscription fees for VAJRA AI plans are billed on a recurring monthly or half-yearly basis as specified during checkout. Subscriptions automatically renew unless cancelled prior to the renewal date. Physical hardware orders (acrylic standees, PVC stands) are billed upon order confirmation.
+              Subscription fees for VAJRA AI plans (Starter at ₹999/year, Growth at ₹1,699/year, and Business Pro at ₹2,199/year) are billed on an annual (12-month) basis as specified during checkout. Physical QR/NFC standees or custom hardware orders, when requested, are billed upon order confirmation.
             </p>
           </section>
 
@@ -130,8 +130,10 @@ export const TermsAndConditions: React.FC = () => {
               For any questions regarding these Terms and Conditions or contractual master agreements, please contact:
             </p>
             <div className="p-4 rounded-xl bg-brand-offwhite text-xs text-brand-charcoal space-y-1">
-              <div><strong>VAJRA AI, Inc. — Legal & Compliance Desk</strong></div>
+              <div><strong>VAJRA Techworks — VAJRA Techworks Customer Support Team</strong></div>
+              <div>Location: Rajkot, Gujarat – 360002, India</div>
               <div>Email: <a href="mailto:vajra.techworks@gmail.com" className="text-brand-emerald underline font-medium">vajra.techworks@gmail.com</a></div>
+              <div>Operating Hours: Monday – Saturday, 9:00 AM – 6:00 PM IST</div>
             </div>
           </section>
 
