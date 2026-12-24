@@ -15,6 +15,15 @@ export interface RazorpayPlanConfig {
   entitlements: string[];
 }
 
+export interface PrivateCheckoutGrantInfo {
+  grant_id: string;
+  allowed_email: string;
+  allowed_slug: string;
+  allowed_plan_code: PlanCode;
+  allowed_billing_cycle: string;
+  expires_at: number;
+}
+
 export interface RazorpayPublicConfig {
   enabled: boolean;
   mode: 'test' | 'live';
@@ -22,6 +31,7 @@ export interface RazorpayPublicConfig {
   currency: string;
   supported_billing_cycles: string[];
   plans: Record<string, RazorpayPlanConfig>;
+  private_grant?: PrivateCheckoutGrantInfo;
 }
 
 export interface CreateOrderPayload {
@@ -106,20 +116,34 @@ async function parseApiResponse<T>(resp: Response): Promise<T> {
   return data as T;
 }
 
-export async function fetchRazorpayConfig(): Promise<RazorpayPublicConfig> {
+function withGrantHeader(
+  base: Record<string, string>,
+  privateGrantToken?: string
+): Record<string, string> {
+  const token = (privateGrantToken || '').trim();
+  return token ? { ...base, 'X-Private-Checkout-Grant': token } : base;
+}
+
+export async function fetchRazorpayConfig(
+  privateGrantToken?: string
+): Promise<RazorpayPublicConfig> {
   const resp = await fetch(`${getApiBase()}/billing/razorpay/config`, {
     method: 'GET',
-    headers: { Accept: 'application/json' },
+    headers: withGrantHeader({ Accept: 'application/json' }, privateGrantToken),
   });
   return parseApiResponse<RazorpayPublicConfig>(resp);
 }
 
 export async function requestCheckoutEmailOtp(
-  email: string
+  email: string,
+  privateGrantToken?: string
 ): Promise<{ sent: boolean; email: string; expires_in: number }> {
   const resp = await fetch(`${getApiBase()}/billing/razorpay/email/request-otp`, {
     method: 'POST',
-    headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+    headers: withGrantHeader(
+      { 'Content-Type': 'application/json', Accept: 'application/json' },
+      privateGrantToken
+    ),
     body: JSON.stringify({ email }),
   });
   return parseApiResponse(resp);
@@ -127,7 +151,8 @@ export async function requestCheckoutEmailOtp(
 
 export async function verifyCheckoutEmailOtp(
   email: string,
-  otp: string
+  otp: string,
+  privateGrantToken?: string
 ): Promise<{
   verified: boolean;
   email: string;
@@ -136,18 +161,25 @@ export async function verifyCheckoutEmailOtp(
 }> {
   const resp = await fetch(`${getApiBase()}/billing/razorpay/email/verify-otp`, {
     method: 'POST',
-    headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+    headers: withGrantHeader(
+      { 'Content-Type': 'application/json', Accept: 'application/json' },
+      privateGrantToken
+    ),
     body: JSON.stringify({ email, otp }),
   });
   return parseApiResponse(resp);
 }
 
 export async function createRazorpayOrder(
-  payload: CreateOrderPayload
+  payload: CreateOrderPayload,
+  privateGrantToken?: string
 ): Promise<CreateOrderResponse> {
   const resp = await fetch(`${getApiBase()}/billing/razorpay/create-order`, {
     method: 'POST',
-    headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+    headers: withGrantHeader(
+      { 'Content-Type': 'application/json', Accept: 'application/json' },
+      privateGrantToken
+    ),
     body: JSON.stringify(payload),
   });
   return parseApiResponse<CreateOrderResponse>(resp);

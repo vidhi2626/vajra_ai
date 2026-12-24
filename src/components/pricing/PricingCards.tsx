@@ -20,6 +20,10 @@ export const PricingCards: React.FC<PricingCardsProps> = ({ plans = PRICING_PLAN
   const [rzpConfig, setRzpConfig] = useState<RazorpayPublicConfig | null>(null);
   const [selectedPlan, setSelectedPlan] = useState<PricingPlan | null>(null);
   const [modalOpen, setModalOpen] = useState(false);
+  const [privateGrantToken, setPrivateGrantToken] = useState('');
+  const [grantInput, setGrantInput] = useState('');
+  const [grantPanelOpen, setGrantPanelOpen] = useState(false);
+  const [grantError, setGrantError] = useState('');
   const [pendingRecovery, setPendingRecovery] = useState<PendingCheckoutRecovery | null>(() => {
     try {
       const raw = sessionStorage.getItem(PENDING_CHECKOUT_STORAGE_KEY);
@@ -50,6 +54,30 @@ export const PricingCards: React.FC<PricingCardsProps> = ({ plans = PRICING_PLAN
   }, []);
 
   const checkoutEnabled = Boolean(rzpConfig?.enabled);
+  const activeGrantPlan = rzpConfig?.private_grant?.allowed_plan_code;
+
+  const handleApplyPrivateGrant = async (e: React.FormEvent) => {
+    e.preventDefault();
+    const token = grantInput.trim();
+    if (!token) {
+      setGrantError('Enter a valid operator grant token.');
+      return;
+    }
+    setGrantError('');
+    try {
+      const cfg = await fetchRazorpayConfig(token);
+      if (!cfg.enabled || !cfg.private_grant) {
+        setGrantError('Grant rejected, expired, or private checkout disabled.');
+        return;
+      }
+      setPrivateGrantToken(token);
+      setRzpConfig(cfg);
+      setGrantInput('');
+      setGrantPanelOpen(false);
+    } catch {
+      setGrantError('Unable to validate private checkout grant.');
+    }
+  };
 
   const openCheckoutForPlan = (plan: PricingPlan) => {
     setSelectedPlan(plan);
@@ -178,7 +206,7 @@ export const PricingCards: React.FC<PricingCardsProps> = ({ plans = PRICING_PLAN
 
           {/* Action CTA */}
           <div className="pt-4 mt-auto">
-            {checkoutEnabled ? (
+            {checkoutEnabled && (!activeGrantPlan || activeGrantPlan === plan.id) ? (
               <Button
                 type="button"
                 onClick={() => openCheckoutForPlan(plan)}
@@ -205,6 +233,55 @@ export const PricingCards: React.FC<PricingCardsProps> = ({ plans = PRICING_PLAN
           );
         })}
       </div>
+      {!checkoutEnabled && (
+        <div className="mt-6 text-center">
+          {!grantPanelOpen ? (
+            <button
+              type="button"
+              onClick={() => setGrantPanelOpen(true)}
+              className="text-[11px] text-brand-grey/70 hover:text-brand-charcoal underline"
+            >
+              Operator Private Test
+            </button>
+          ) : (
+            <form
+              onSubmit={handleApplyPrivateGrant}
+              className="mx-auto max-w-md rounded-2xl border border-brand-border bg-white p-4 text-left space-y-2 shadow-sm"
+            >
+              <div className="text-xs font-semibold text-brand-charcoal">
+                Authorized Operator Grant (Memory Only)
+              </div>
+              <input
+                type="password"
+                value={grantInput}
+                onChange={(e) => setGrantInput(e.target.value)}
+                placeholder="Paste short-lived private grant token"
+                className="w-full rounded-xl border border-brand-border px-3 py-2 text-xs"
+                autoComplete="off"
+              />
+              {grantError && <p className="text-[11px] text-red-600">{grantError}</p>}
+              <div className="flex items-center justify-end gap-2">
+                <button
+                  type="button"
+                  onClick={() => {
+                    setGrantPanelOpen(false);
+                    setGrantError('');
+                  }}
+                  className="px-3 py-1.5 text-xs text-brand-grey hover:text-brand-charcoal"
+                >
+                  Cancel
+                </button>
+                <button
+                  type="submit"
+                  className="rounded-xl bg-brand-emerald px-3.5 py-1.5 text-xs font-semibold text-white"
+                >
+                  Unlock Private Checkout
+                </button>
+              </div>
+            </form>
+          )}
+        </div>
+      )}
       <RazorpayCheckoutModal
         key={`${selectedPlan?.id || 'none'}-${modalOpen ? 'open' : 'closed'}`}
         isOpen={modalOpen}
@@ -212,6 +289,7 @@ export const PricingCards: React.FC<PricingCardsProps> = ({ plans = PRICING_PLAN
         plan={selectedPlan}
         backendPlan={selectedPlan ? rzpConfig?.plans?.[selectedPlan.id] : undefined}
         config={rzpConfig}
+        privateGrantToken={privateGrantToken}
         initialRecovery={pendingRecovery}
         onRecoveryCleared={() => setPendingRecovery(null)}
       />
