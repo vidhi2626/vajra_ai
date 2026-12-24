@@ -186,9 +186,10 @@ describe('Phase 3: All Individual Website Pages Verification', () => {
 
       // Check Business Inquiries & Support details
       expect(screen.getAllByText('vajra.techworks@gmail.com').length).toBeGreaterThanOrEqual(1);
-      expect(screen.getByText(/Monday – Saturday, 9:00 AM – 6:00 PM IST/i)).toBeInTheDocument();
-      expect(screen.getByText(/Rajkot, Gujarat – 360002, India/i)).toBeInTheDocument();
-      expect(screen.getAllByText(/VAJRA Techworks Customer Support Team/i).length).toBeGreaterThanOrEqual(1);
+      expect(screen.getByText(/Monday–Saturday, 9 AM–6 PM IST/i)).toBeInTheDocument();
+      expect(screen.getByText(/Rajkot, Gujarat, India – 360002/i)).toBeInTheDocument();
+      expect(screen.getAllByText(/KACHA TUSHAR PANKAJBHAI/i).length).toBeGreaterThanOrEqual(1);
+      expect(screen.getAllByText(/VAJRA TECH/i).length).toBeGreaterThanOrEqual(1);
       expect(screen.queryByText(/Direct Phone Line/i)).not.toBeInTheDocument();
       expect(screen.queryByText(/Global Headquarters/i)).not.toBeInTheDocument();
 

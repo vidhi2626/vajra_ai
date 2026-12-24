@@ -172,7 +172,7 @@ export const ContactUs: React.FC = () => {
           '@type': 'ContactPage',
           name: 'Contact VAJRA Techworks (VAJRA AI)',
           url: 'https://vajra-tech.in/contact-us',
-          description: 'Contact form and customer support channels for VAJRA AI by VAJRA Techworks.',
+          description: 'Customer support, billing, subscription, cancellation, refund, and grievance contact channels for VAJRA AI by VAJRA Techworks (KACHA TUSHAR PANKAJBHAI).',
         }}
       />
       <PageContainer paddingY="md">
@@ -193,7 +193,7 @@ export const ContactUs: React.FC = () => {
                 <span>Business Inquiries & Support</span>
               </h3>
               <p className="text-xs text-brand-grey leading-relaxed">
-                <strong className="text-brand-charcoal">VAJRA AI</strong> is a B2B SaaS platform operated by <strong className="text-brand-charcoal">VAJRA Techworks</strong>. Whether you operate a single boutique location or a multi-branch business, our team assists with onboarding, AI review workflows, digital business cards, and QR/NFC engagement.
+                <strong className="text-brand-charcoal">VAJRA AI</strong> is a B2B SaaS and software services platform operated under <strong className="text-brand-charcoal">VAJRA Techworks</strong> (Razorpay brand: <strong className="text-brand-charcoal">VAJRA TECH</strong>) by individual merchant <strong className="text-brand-charcoal">KACHA TUSHAR PANKAJBHAI</strong>.
               </p>
 
               <div className="space-y-4 pt-2">
@@ -202,9 +202,9 @@ export const ContactUs: React.FC = () => {
                     <Building className="w-4 h-4" />
                   </div>
                   <div>
-                    <span className="font-bold text-brand-charcoal block">Business &amp; Support Team</span>
-                    <span className="text-brand-grey block">VAJRA Techworks (Product: VAJRA AI)</span>
-                    <span className="text-brand-grey">VAJRA Techworks Customer Support Team</span>
+                    <span className="font-bold text-brand-charcoal block">Legal Merchant &amp; Brand Identity</span>
+                    <span className="text-brand-grey block">Legal Merchant: KACHA TUSHAR PANKAJBHAI (Individual)</span>
+                    <span className="text-brand-grey block">Brand: VAJRA Techworks (VAJRA TECH) &middot; Product: VAJRA AI</span>
                   </div>
                 </div>
 
@@ -214,7 +214,7 @@ export const ContactUs: React.FC = () => {
                   </div>
                   <div>
                     <span className="font-bold text-brand-charcoal block">Business Location</span>
-                    <span className="text-brand-grey">Rajkot, Gujarat – 360002, India</span>
+                    <span className="text-brand-grey">Rajkot, Gujarat, India – 360002</span>
                   </div>
                 </div>
 
@@ -223,7 +223,8 @@ export const ContactUs: React.FC = () => {
                     <Mail className="w-4 h-4" />
                   </div>
                   <div>
-                    <span className="font-bold text-brand-charcoal block">Customer Support Email</span>
+                    <span className="font-bold text-brand-charcoal block">Customer Support Channels</span>
+                    <span className="text-brand-grey block">Email &amp; Website Contact Form</span>
                     <a href="mailto:vajra.techworks@gmail.com" className="text-brand-emerald hover:underline font-medium">
                       vajra.techworks@gmail.com
                     </a>
@@ -236,7 +237,7 @@ export const ContactUs: React.FC = () => {
                   </div>
                   <div>
                     <span className="font-bold text-brand-charcoal block">Support Operating Hours</span>
-                    <span className="text-brand-grey">Monday – Saturday, 9:00 AM – 6:00 PM IST</span>
+                    <span className="text-brand-grey">Monday–Saturday, 9 AM–6 PM IST</span>
                   </div>
                 </div>
 
@@ -245,15 +246,28 @@ export const ContactUs: React.FC = () => {
                     <ShieldCheck className="w-4 h-4" />
                   </div>
                   <div>
-                    <span className="font-bold text-brand-charcoal block">Customer Grievance Assistance</span>
+                    <span className="font-bold text-brand-charcoal block">Grievance Contact</span>
+                    <span className="text-brand-grey block">KACHA TUSHAR PANKAJBHAI</span>
                     <span className="text-brand-grey block">
-                      Handled by VAJRA Techworks Customer Support Team via{' '}
+                      Email:{' '}
                       <a href="mailto:vajra.techworks@gmail.com" className="text-brand-emerald hover:underline font-medium">
                         vajra.techworks@gmail.com
-                      </a>
-                      .
+                      </a>{' '}
+                      or via the website contact form.
                     </span>
                   </div>
+                </div>
+              </div>
+
+              <div className="pt-3 border-t border-brand-border/80 text-xs space-y-1.5">
+                <span className="font-bold text-brand-charcoal block">Support Categories</span>
+                <p className="text-brand-grey leading-relaxed">
+                  Technical assistance, billing &amp; invoicing, annual subscriptions, cancellations, and refund requests.
+                </p>
+                <div className="flex flex-wrap gap-x-3 gap-y-1 pt-1">
+                  <a href="/privacy-policy" className="text-brand-emerald hover:underline font-medium">Privacy Policy</a>
+                  <a href="/terms-and-conditions" className="text-brand-emerald hover:underline font-medium">Terms &amp; Conditions</a>
+                  <a href="/refund-policy" className="text-brand-emerald hover:underline font-medium">Refund Policy</a>
                 </div>
               </div>
             </div>
@@ -442,10 +456,13 @@ export const ContactUs: React.FC = () => {
                       className="w-full px-3.5 py-2.5 rounded-xl border border-brand-border bg-white text-sm text-brand-charcoal focus:border-brand-emerald focus:ring-1 focus:ring-brand-emerald outline-none"
                     >
                       <option>General Business Inquiry</option>
+                      <option>Technical Assistance &amp; Onboarding</option>
+                      <option>Billing &amp; Subscription Assistance</option>
+                      <option>Cancellation &amp; Refund Request</option>
                       <option>Request Custom QR Standee Samples</option>
                       <option>Enterprise Multi-Location Pilot</option>
                       <option>Google API & Integration Technical Question</option>
-                      <option>Billing & Subscription Assistance</option>
+                      <option>Grievance Redressal</option>
                     </select>
                   </div>
 

@@ -42,7 +42,7 @@ export const TermsAndConditions: React.FC = () => {
               <span className="text-brand-emerald">1.</span> Introduction
             </h3>
             <p className="text-brand-grey text-xs sm:text-sm">
-              These Terms and Conditions (&ldquo;Terms&rdquo;) govern the relationship between VAJRA Techworks (&ldquo;VAJRA Techworks&rdquo;, &ldquo;VAJRA AI&rdquo;, &ldquo;we&rdquo;, &ldquo;our&rdquo;, or &ldquo;us&rdquo;) and any individual, merchant, or business subscriber (&ldquo;Customer&rdquo;, &ldquo;User&rdquo;, or &ldquo;you&rdquo;) who accesses our web platform, digital business cards, QR/NFC engagement tools, AI review drafting APIs, or related services (collectively, the &ldquo;Service&rdquo;).
+              These Terms and Conditions (&ldquo;Terms&rdquo;) govern the relationship between <strong className="text-brand-charcoal">KACHA TUSHAR PANKAJBHAI</strong> (Individual, operating under <strong className="text-brand-charcoal">VAJRA Techworks</strong> / <strong className="text-brand-charcoal">VAJRA TECH</strong> and product <strong className="text-brand-charcoal">VAJRA AI</strong>; &ldquo;we&rdquo;, &ldquo;our&rdquo;, or &ldquo;us&rdquo;) and any individual, merchant, or business subscriber (&ldquo;Customer&rdquo;, &ldquo;User&rdquo;, or &ldquo;you&rdquo;) who accesses our web platform, digital business cards, QR/NFC engagement tools, AI review drafting APIs, or related services (collectively, the &ldquo;Service&rdquo;).
             </p>
           </section>
 
@@ -130,10 +130,10 @@ export const TermsAndConditions: React.FC = () => {
               For any questions regarding these Terms and Conditions or contractual master agreements, please contact:
             </p>
             <div className="p-4 rounded-xl bg-brand-offwhite text-xs text-brand-charcoal space-y-1">
-              <div><strong>VAJRA Techworks — VAJRA Techworks Customer Support Team</strong></div>
-              <div>Location: Rajkot, Gujarat – 360002, India</div>
+              <div><strong>VAJRA Techworks (VAJRA TECH) — Legal Merchant &amp; Grievance Contact: KACHA TUSHAR PANKAJBHAI (Individual)</strong></div>
+              <div>Location: Rajkot, Gujarat, India – 360002</div>
               <div>Email: <a href="mailto:vajra.techworks@gmail.com" className="text-brand-emerald underline font-medium">vajra.techworks@gmail.com</a></div>
-              <div>Operating Hours: Monday – Saturday, 9:00 AM – 6:00 PM IST</div>
+              <div>Operating Hours: Monday–Saturday, 9 AM–6 PM IST</div>
             </div>
           </section>
 
