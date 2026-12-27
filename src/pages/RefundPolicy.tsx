@@ -111,7 +111,7 @@ export const RefundPolicy: React.FC = () => {
               <span className="text-brand-emerald">6.</span> Billing Desk Contact
             </h3>
             <div className="p-4 rounded-xl bg-brand-offwhite text-xs text-brand-charcoal space-y-1">
-              <div><strong>VAJRA Techworks Support Team — Billing Desk</strong></div>
+              <div><strong>VAJRA Techworks — Grievance Officer: KACHA TUSHAR PANKAJBHAI</strong></div>
               <div>Location: Rajkot, Gujarat, India</div>
               <div>Email: <a href="mailto:vajra.techworks@gmail.com" className="text-brand-emerald underline font-medium">vajra.techworks@gmail.com</a></div>
               <div>Operating Hours: Monday–Saturday, 9 AM–6 PM IST</div>

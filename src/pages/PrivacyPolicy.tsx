@@ -140,7 +140,7 @@ export const PrivacyPolicy: React.FC = () => {
               If you have any questions, data requests, or privacy concerns, please contact our privacy compliance desk:
             </p>
             <div className="p-4 rounded-xl bg-brand-offwhite text-xs text-brand-charcoal space-y-1">
-              <div><strong>VAJRA Techworks Support Team — Privacy Office</strong></div>
+              <div><strong>VAJRA Techworks — Grievance Officer: KACHA TUSHAR PANKAJBHAI</strong></div>
               <div>Location: Rajkot, Gujarat, India</div>
               <div>Email: <a href="mailto:vajra.techworks@gmail.com" className="text-brand-emerald underline font-medium">vajra.techworks@gmail.com</a></div>
               <div>Operating Hours: Monday–Saturday, 9 AM–6 PM IST</div>
