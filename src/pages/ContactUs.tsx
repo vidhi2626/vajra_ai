@@ -172,7 +172,7 @@ export const ContactUs: React.FC = () => {
           '@type': 'ContactPage',
           name: 'Contact VAJRA Techworks (VAJRA AI)',
           url: 'https://vajra-tech.in/contact-us',
-          description: 'Customer support, billing, subscription, cancellation, refund, and grievance contact channels for VAJRA AI by VAJRA Techworks (KACHA TUSHAR PANKAJBHAI).',
+          description: 'Customer support, billing, subscription, cancellation, refund, and grievance contact channels for VAJRA AI by VAJRA Techworks.',
         }}
       />
       <PageContainer paddingY="md">
@@ -193,7 +193,7 @@ export const ContactUs: React.FC = () => {
                 <span>Business Inquiries & Support</span>
               </h3>
               <p className="text-xs text-brand-grey leading-relaxed">
-                <strong className="text-brand-charcoal">VAJRA AI</strong> is a B2B SaaS and software services platform operated under <strong className="text-brand-charcoal">VAJRA Techworks</strong> (Razorpay brand: <strong className="text-brand-charcoal">VAJRA TECH</strong>) by individual merchant <strong className="text-brand-charcoal">KACHA TUSHAR PANKAJBHAI</strong>.
+                <strong className="text-brand-charcoal">VAJRA AI</strong> is a B2B SaaS and software services platform operated by <strong className="text-brand-charcoal">VAJRA Techworks</strong>.
               </p>
 
               <div className="space-y-4 pt-2">
@@ -202,9 +202,8 @@ export const ContactUs: React.FC = () => {
                     <Building className="w-4 h-4" />
                   </div>
                   <div>
-                    <span className="font-bold text-brand-charcoal block">Legal Merchant &amp; Brand Identity</span>
-                    <span className="text-brand-grey block">Legal Merchant: KACHA TUSHAR PANKAJBHAI (Individual)</span>
-                    <span className="text-brand-grey block">Brand: VAJRA Techworks (VAJRA TECH) &middot; Product: VAJRA AI</span>
+                    <span className="font-bold text-brand-charcoal block">Brand &amp; Product Identity</span>
+                    <span className="text-brand-grey block">Brand: VAJRA Techworks &middot; Product: VAJRA AI</span>
                   </div>
                 </div>
 
@@ -214,7 +213,7 @@ export const ContactUs: React.FC = () => {
                   </div>
                   <div>
                     <span className="font-bold text-brand-charcoal block">Business Location</span>
-                    <span className="text-brand-grey">Rajkot, Gujarat, India – 360002</span>
+                    <span className="text-brand-grey">Rajkot, Gujarat, India</span>
                   </div>
                 </div>
 
@@ -246,8 +245,8 @@ export const ContactUs: React.FC = () => {
                     <ShieldCheck className="w-4 h-4" />
                   </div>
                   <div>
-                    <span className="font-bold text-brand-charcoal block">Grievance Contact</span>
-                    <span className="text-brand-grey block">KACHA TUSHAR PANKAJBHAI</span>
+                    <span className="font-bold text-brand-charcoal block">Support &amp; Grievance Contact</span>
+                    <span className="text-brand-grey block">VAJRA Techworks Support Team</span>
                     <span className="text-brand-grey block">
                       Email:{' '}
                       <a href="mailto:vajra.techworks@gmail.com" className="text-brand-emerald hover:underline font-medium">
